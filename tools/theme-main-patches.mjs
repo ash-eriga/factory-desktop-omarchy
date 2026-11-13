@@ -5,22 +5,22 @@
 // path, ask the main process to read files, or make itself glassy without
 // the provider's glassy marker.
 //
-// Verified 1.9.0 initLifecycle-rQhV5RvN.js module aliases used below (from
+// Verified 1.10.0 initLifecycle-BJCVsZI4.js module aliases used below (from
 // the bundle's import header and definitions; build.mjs refuses to build on
 // any other payload):
 //   A  = require("electron")
-//   r  = require("./index-BEyHEbDg.js")
+//   r  = require("./index-DiW9TSWF.js")
 //   io = registered main-window Set (Rn() reads it)
 //   Bn() = live non-destroyed windows
 //   Zo() = webContents not destroyed/crashed
-//   F3e() = vendor baseline background (xc || surface-1 by theme)
-//   U3e(color, win?) = vendor native background applier (also caches xc)
+//   a5e() = vendor baseline background (xc || surface-1 by theme)
+//   c5e(color, win?) = vendor native background applier (also caches xc)
 // Path and URL resolution use the local requires of node:path/node:url so
 // the integration does not pin a vendor alias for them.
 //
-// Vendor background paths audited in the 1.9.0 bundle: window creation
-// paints backgroundColor:F3e() (opaque), the window:setBackgroundColor IPC
-// handler calls U3e() (targeted or broadcast), and the window factory
+// Vendor background paths audited in the 1.10.0 bundle: window creation
+// paints backgroundColor:a5e() (opaque), the window:setBackgroundColor IPC
+// handler calls c5e() (targeted or broadcast), and the window factory
 // re-applies xc on resize (`a.on("resize",...)`).
 // window:setThemeSource never touches the background. The resize path is
 // handled without patching it: each followed window gets its own resize
@@ -64,7 +64,7 @@ const factoryLinuxOmarchyApply=(win,state)=>{
     try{win.setBackgroundColor("#00000000")}catch{}
   }else if(factoryLinuxOmarchyGlass.get(win)){
     factoryLinuxOmarchyGlass.set(win,!1);
-    try{win.setBackgroundColor(factoryLinuxOmarchyBase.get(win)||F3e())}catch{}
+    try{win.setBackgroundColor(factoryLinuxOmarchyBase.get(win)||a5e())}catch{}
   }
   factoryLinuxApplicationMenu?.sync(win);
 };
@@ -169,8 +169,8 @@ export const themeMainChanges = [
   // hoisted var so the earlier-registered vendor handler closure can see it
   // while staying inert on non-Linux platforms.
   ['Omarchy read-only theme IPC bridge',
-    'A.ipcMain.handle("window:setBackgroundColor",async(R,{color:k})=>{if(!/^#[0-9a-fA-F]{6}$/.test(k))return;const O=A.BrowserWindow.fromWebContents(R.sender);U3e(k,O??void 0)}),A.ipcMain.handle("window:setThemeSource"',
-    'A.ipcMain.handle("window:setBackgroundColor",async(R,{color:k})=>{if(!/^#[0-9a-fA-F]{6}$/.test(k))return;const P=A.BrowserWindow.fromWebContents(R.sender),W=P??void 0;U3e(k,W);process.platform==="linux"&&factoryLinuxOmarchyTrack&&factoryLinuxOmarchyTrack(k,W)});' + integration + 'A.ipcMain.handle("window:setThemeSource"'],
+    'A.ipcMain.handle("window:setBackgroundColor",async(R,{color:k})=>{if(!/^#[0-9a-fA-F]{6}$/.test(k))return;const O=A.BrowserWindow.fromWebContents(R.sender);c5e(k,O??void 0)}),A.ipcMain.handle("window:setThemeSource"',
+    'A.ipcMain.handle("window:setBackgroundColor",async(R,{color:k})=>{if(!/^#[0-9a-fA-F]{6}$/.test(k))return;const P=A.BrowserWindow.fromWebContents(R.sender),W=P??void 0;c5e(k,W);process.platform==="linux"&&factoryLinuxOmarchyTrack&&factoryLinuxOmarchyTrack(k,W)});' + integration + 'A.ipcMain.handle("window:setThemeSource"'],
 ];
 
 export function diagnoseThemeMainHelpers(source) {

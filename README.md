@@ -11,31 +11,23 @@ Unofficial, experimental Factory Desktop port for Arch Linux and Omarchy on x86_
 - Workstreams active by default, no server-side experiment gate required.
 - Remote Control, enabled only when you choose.
 
-## Droid 1.9
+## Droid 1.10
 
-This port tracks Factory Desktop 1.9.0, two upstream releases after the
-previous ported pin. 1.8.0 puts API keys and service accounts on one Identity
-settings page, gives the model-defaults popover the composer's autonomy
-levels, caps animated image generation at 16 frames, stops Exec from taking
-over a session another machine holds, reveals a new API key immediately,
-removes the gray box behind the Git actions button while Droid works, names
-the connector rate limit you hit, and makes the Script tool run on Windows.
-1.9.0 adds Open in Browser for links in the desktop app, keeps Task
-concurrency from starving new sessions, gives every public API operation a
-stable identifier and consistent errors, validates hook entries one by one,
-keeps the transcript in place when the composer resizes, lets Tasks run
-beside other calls in a Script run, reports the run's autonomy level and
-working directory from the first hook event, and hardens approvals and
-rewind, pending tool calls, file writes, sandboxed Script on Linux, stopping
-a stalled session, checkout cleanup and organization owner safeguards. The
-upstream changelog lives at
-[docs.factory.com/changelog/release-notes](https://docs.factory.com/changelog/release-notes#v1.9.0).
+This port tracks Factory Desktop 1.10.0, one upstream release after the
+previous ported pin. 1.10.0 adds monthly weekday schedules, a disk space
+banner that names a computer's biggest consumers and offers to reclaim
+space, automation runs that appear as their own row instead of the user's
+message, streaming that stays smooth with several sessions open, combined
+schedule phrases such as every Monday and Friday at 9am, and fixes across
+models, sessions, Tasks, connectors, automations and read-only executions.
+The upstream changelog lives at
+[docs.factory.com/changelog/release-notes](https://docs.factory.com/changelog/release-notes#v1.10.0).
 Factory presents the 1.x generation as faster, higher scoring and cheaper per
 completed task than the agents around it, and publishes the benchmark behind
 the claim as the figure below.
 
 On top of the pinned release, this port fixes three visual defects against
-1.9.0's own bytes. On a glassy (Follow Omarchy) window the composer no longer
+1.10.0's own bytes. On a glassy (Follow Omarchy) window the composer no longer
 paints a dark gradient band with a hard edge above it, the Orchestrator chip
 renders transparent like every other chip in its row, and the model chip's
 text aligns with its neighbours' line instead of sitting a fraction of a

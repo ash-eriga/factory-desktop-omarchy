@@ -98,7 +98,7 @@ function harness({ state, stateFn, env, platform = 'linux' } = {}) {
       assert.equal(request, path.resolve('/opt/factory/resources', '..', 'port', 'theme-bridge.cjs'));
       return bridge;
     },
-    // 1.9.0 initLifecycle-cB68WyMI.js module aliases verified upstream:
+    // 1.10.0 initLifecycle-BJCVsZI4.js module aliases verified upstream:
     r: { DESKTOP_RENDERER_ORIGIN: undefined },
     A: {
       app: { getPath: name => { assert.equal(name, 'home'); return '/tmp/theme-fixture'; },
@@ -110,8 +110,8 @@ function harness({ state, stateFn, env, platform = 'linux' } = {}) {
     Zo: sender => !sender.isDestroyed() && !sender.isCrashed(),
     Bn: () => windows,
     // Vendor main-bundle collaborators the integration reaches through:
-    F3e: () => '#17181c',
-    U3e: (color, win) => {
+    a5e: () => '#17181c',
+    c5e: (color, win) => {
       vendorBackground.push([color, win]);
       if (win && !win.isDestroyed()) { win.setBackgroundColor(color); return; }
       for (const w of windows) if (!w.isDestroyed()) w.setBackgroundColor(color);
@@ -216,7 +216,7 @@ test('webview frames can never authenticate the bridge or opt into transparency'
     io: new Set([owner]),
     Zo: () => true,
     Bn: () => [owner],
-    F3e: () => '#17181c',
+    a5e: () => '#17181c',
   };
   vm.runInNewContext(patch(
     `${themeMainChanges.map(([, before]) => before).join('\n')},async()=>{})`, themeMainChanges),

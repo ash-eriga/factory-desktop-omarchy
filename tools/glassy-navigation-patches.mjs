@@ -13,6 +13,6 @@ export const glassyNavigationCss = `
 
 export const glassyNavigationChanges = [
   ['identify the settings navigation painter without changing settings behavior',
-    'const vNc=J.div`',
-    'const vNc=J.div.attrs({"data-factory-port-navigation-surface":!0})`'],
+    'const CWc=J.div`',
+    'const CWc=J.div.attrs({"data-factory-port-navigation-surface":!0})`'],
 ];

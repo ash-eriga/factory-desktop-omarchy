@@ -47,12 +47,12 @@ test('patched main guards keep the pacman boundary closed on Linux', () => {
   // the callback helper must only fix the desktop entry name on Linux.
   const source = changes.map(([, before]) => before).join('\n');
   const patched = patch(source);
-  assert.match(patched, /async function eee\(\)\{if\(process\.platform==="linux"\)return!0;/);
-  assert.match(patched, /async function Kh\(\{onAborted:e\}=\{\}\)\{if\(process\.platform==="linux"\)\{e\?\.\(\);return;\}/);
-  assert.match(patched, /async function YJ\(\)\{if\(process\.platform==="linux"\)return;/);
-  assert.match(patched, /function e5e\(\)\{if\(process\.platform==="linux"\)\{A\.app\.setDesktopName\("factory-droid-desktop\.desktop"\);return;\}/);
+  assert.match(patched, /async function wee\(\)\{if\(process\.platform==="linux"\)return!0;/);
+  assert.match(patched, /async function o0\(\{onAborted:e\}=\{\}\)\{if\(process\.platform==="linux"\)\{e\?\.\(\);return;\}/);
+  assert.match(patched, /async function hee\(\)\{if\(process\.platform==="linux"\)return;/);
+  assert.match(patched, /function S5e\(\)\{if\(process\.platform==="linux"\)\{A\.app\.setDesktopName\("factory-droid-desktop\.desktop"\);return;\}/);
   // The visible name of the port is set before the first window exists.
-  assert.match(patched, /r\.startupTracker\.beginPhase\("ipc_and_protocol_setup"\),A\.app\.setName\("Factory Droid Desktop"\),e5e\(\)/);
+  assert.match(patched, /r\.startupTracker\.beginPhase\("ipc_and_protocol_setup"\),A\.app\.setName\("Factory Droid Desktop"\),S5e\(\)/);
   assert.match(patched, /s=process\.platform==="linux"\|\|!n\|\|r\.areDesktopUpdatesDisabledByCachedOrgSettings\(\)\?\[\]:/);
   // Nothing may widen the guards to other platforms.
   for (const [, , after] of changes) {

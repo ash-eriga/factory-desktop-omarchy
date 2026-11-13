@@ -1,6 +1,6 @@
 // Small, checksum-pinned renderer/preload/HTML adaptations for the optional
-// Omarchy theme bridge, targeting upstream Factory Desktop 1.9.0
-// (renderer index-Dr9G7ICA.js). The upstream appearance store remains
+// Omarchy theme bridge, targeting upstream Factory Desktop 1.10.0
+// (renderer index-DxZgV3k4.js). The upstream appearance store remains
 // authoritative; following Omarchy is a separate, opt-in derived override.
 //
 // The appearance contrast slider stops at 100 upstream, where every fill token
@@ -69,8 +69,8 @@ import { glassyNavigationCss, glassyNavigationChanges } from './glassy-navigatio
 
 const basePreloadChanges = [
   ['narrow Omarchy theme bridge',
-    'onCloseRequested:A=>{const e=()=>A();return F.ipcRenderer.on("app:closeRequested",e),()=>F.ipcRenderer.removeListener("app:closeRequested",e)}},getBugReportLogs:',
-    `onCloseRequested:A=>{const e=()=>A();return F.ipcRenderer.on("app:closeRequested",e),()=>F.ipcRenderer.removeListener("app:closeRequested",e)}},theme:(()=>{const e=n=>{const o={available:!1,mode:null,background:null,foreground:null,accent:null,revision:null,windowMode:null};if(!n||typeof n!=="object"||n.available!==!0||n.mode!=="light"&&n.mode!=="dark")return o;const s=r=>typeof r==="string"&&/^#[0-9a-f]{6}$/i.test(r)?r.toLowerCase():null,a=s(n.background),l=s(n.foreground),d=s(n.accent),w=n.windowMode==="opaque"||n.windowMode==="transparent"||n.windowMode==="glassy"?n.windowMode:null;return a&&l&&d?{available:!0,mode:n.mode,background:a,foreground:l,accent:d,revision:typeof n.revision==="string"?n.revision:null,windowMode:w}:o};return{getOmarchy:()=>F.ipcRenderer.invoke("factory-linux-theme:get").then(e,()=>e(null)),onOmarchyChanged:n=>{if(typeof n!=="function")return()=>{};const o=(s,r)=>n(e(r));return F.ipcRenderer.on("factory-linux-theme:changed",o),()=>F.ipcRenderer.removeListener("factory-linux-theme:changed",o)},setOmarchyFollow:n=>typeof n!=="boolean"?Promise.resolve(!1):F.ipcRenderer.invoke("factory-linux-theme:follow",n).then(r=>r===!0,()=>!1)}})(),getBugReportLogs:`],
+    'onCloseRequested:A=>{const e=()=>A();return b.ipcRenderer.on("app:closeRequested",e),()=>b.ipcRenderer.removeListener("app:closeRequested",e)}},getBugReportLogs:',
+    `onCloseRequested:A=>{const e=()=>A();return b.ipcRenderer.on("app:closeRequested",e),()=>b.ipcRenderer.removeListener("app:closeRequested",e)}},theme:(()=>{const e=n=>{const o={available:!1,mode:null,background:null,foreground:null,accent:null,revision:null,windowMode:null};if(!n||typeof n!=="object"||n.available!==!0||n.mode!=="light"&&n.mode!=="dark")return o;const s=r=>typeof r==="string"&&/^#[0-9a-f]{6}$/i.test(r)?r.toLowerCase():null,a=s(n.background),l=s(n.foreground),d=s(n.accent),w=n.windowMode==="opaque"||n.windowMode==="transparent"||n.windowMode==="glassy"?n.windowMode:null;return a&&l&&d?{available:!0,mode:n.mode,background:a,foreground:l,accent:d,revision:typeof n.revision==="string"?n.revision:null,windowMode:w}:o};return{getOmarchy:()=>b.ipcRenderer.invoke("factory-linux-theme:get").then(e,()=>e(null)),onOmarchyChanged:n=>{if(typeof n!=="function")return()=>{};const o=(s,r)=>n(e(r));return b.ipcRenderer.on("factory-linux-theme:changed",o),()=>b.ipcRenderer.removeListener("factory-linux-theme:changed",o)},setOmarchyFollow:n=>typeof n!=="boolean"?Promise.resolve(!1):b.ipcRenderer.invoke("factory-linux-theme:follow",n).then(r=>r===!0,()=>!1)}})(),getBugReportLogs:`],
 ];
 
 export const preloadChanges = basePreloadChanges.map(([name, before, after]) => [
@@ -162,7 +162,7 @@ function factoryPortReadFollow(){try{return localStorage.getItem(factoryPortThem
 function factoryPortReadCachedTheme(){try{if(!factoryPortReadFollow()||typeof window==="undefined"||!window.electronAPI?.theme?.getOmarchy)return factoryPortThemeEmpty;return factoryPortNormalizeTheme(JSON.parse(localStorage.getItem(factoryPortThemeCacheKey)||"null"))}catch{return factoryPortThemeEmpty}}
 function factoryPortPersistTheme(t){try{t.available?localStorage.setItem(factoryPortThemeCacheKey,JSON.stringify(t)):localStorage.removeItem(factoryPortThemeCacheKey)}catch{}}
 function factoryPortThemeUiCopy(e){let n="";try{n=localStorage.getItem("factory-app-startup-locale")||navigator.language||""}catch{}const i=/^pt(?:-|$)/i.test(n);return{title:i?"Seguir o tema do Omarchy":"Follow Omarchy theme",description:e.available?i?"Usa temporariamente as cores do Omarchy; sua aparência salva no Factory continua preservada.":"Temporarily use Omarchy colors; your saved Factory appearance stays intact.":i?"As cores do tema Omarchy não estão disponíveis; a aparência do Factory continua ativa.":"Omarchy theme colors are unavailable; your Factory appearance remains active."}}
-function factoryPortBuildThemeRow(t,e,n){const i=factoryPortThemeUiCopy(e),o=c.jsx(Ua,{"aria-label":i.title,checked:t,disabled:!t&&!e.available,onCheckedChange:r=>n(r===!0)});return c.jsx($c,{control:o,description:i.description,searchId:"appearance-follow-omarchy",title:i.title})}
+function factoryPortBuildThemeRow(t,e,n){const i=factoryPortThemeUiCopy(e),o=d.jsx(Qa,{"aria-label":i.title,checked:t,disabled:!t&&!e.available,onCheckedChange:r=>n(r===!0)});return d.jsx(Kc,{control:o,description:i.description,searchId:"appearance-follow-omarchy",title:i.title})}
 let factoryPortNativeFollowTicket=0;
 function factoryPortSyncNativeFollow(store,forced){const desired=forced===void 0?store.get(factoryPortThemeFollow)===!0:forced===!0,api=typeof window==="object"&&window!==null&&window.electronAPI?.theme?.setOmarchyFollow;if(typeof api!=="function"){store.set(factoryPortNativeFollowAccepted,!1);return}const requested=desired===!0,ticket=++factoryPortNativeFollowTicket;if(!requested)store.set(factoryPortNativeFollowAccepted,!1);Promise.resolve(api(desired)).then(r=>{ticket===factoryPortNativeFollowTicket&&store.set(factoryPortNativeFollowAccepted,requested&&r===!0)},()=>{ticket===factoryPortNativeFollowTicket&&store.set(factoryPortNativeFollowAccepted,!1)})}
 function factoryPortComposerContrast(t,e){if(!t||typeof t!=="object")return null;const n=e==null?t[t.mode]:t[e],i=n==null?void 0:n.contrast;return typeof i==="number"&&Number.isFinite(i)?i:null}
@@ -192,58 +192,58 @@ export const cssChanges = [
 
 export const rendererChanges = [
   ['persisted opt-in and live Omarchy snapshot store',
-    'sdt=Xn(CFd());sdt.onMount=',
-    `sdt=Xn(CFd());${rendererHelpers}const factoryPortThemeFollow=Qpe(factoryPortThemeKey,factoryPortReadFollow(),{getItem:()=>factoryPortReadFollow(),setItem:(t,e)=>{try{localStorage.setItem(t,e?"omarchy":"factory")}catch{}},removeItem:t=>{try{localStorage.removeItem(t)}catch{}}}),factoryPortThemeSnapshot=Xn(factoryPortReadCachedTheme());factoryPortThemeSnapshot.onMount=t=>{let e=!1,n=0,i=()=>{};if(typeof window==="undefined"||!window.electronAPI?.theme)return()=>{};const o=window.electronAPI.theme,a=r=>{if(!e){const l=factoryPortNormalizeTheme(r);factoryPortPersistTheme(l),t(l)}},s=r=>{n++,a(r)},l=n;try{typeof o.onOmarchyChanged==="function"&&(i=o.onOmarchyChanged(s))}catch{}try{Promise.resolve().then(()=>typeof o.getOmarchy==="function"?o.getOmarchy():null).then(r=>{n===l&&a(r)},()=>{n===l&&a(null)})}catch{a(null)}return()=>{e=!0;try{i?.()}catch{}}};const factoryPortThemeActive=Xn(t=>t(factoryPortThemeFollow)&&t(factoryPortThemeSnapshot).available),factoryPortThemeSource=Xn(t=>t(factoryPortThemeActive)?t(factoryPortThemeSnapshot).mode:t(odt)),factoryPortNativeFollowAccepted=Xn(!1),factoryPortGlassActive=Xn(t=>t(factoryPortThemeFollow)===!0&&t(factoryPortThemeSnapshot).available===!0&&t(factoryPortThemeSnapshot).windowMode==="glassy"&&t(factoryPortNativeFollowAccepted)===!0);sdt.onMount=`],
+    'sft=ai(qJd());sft.onMount=',
+    `sft=ai(qJd());${rendererHelpers}const factoryPortThemeFollow=Jhe(factoryPortThemeKey,factoryPortReadFollow(),{getItem:()=>factoryPortReadFollow(),setItem:(t,e)=>{try{localStorage.setItem(t,e?"omarchy":"factory")}catch{}},removeItem:t=>{try{localStorage.removeItem(t)}catch{}}}),factoryPortThemeSnapshot=ai(factoryPortReadCachedTheme());factoryPortThemeSnapshot.onMount=t=>{let e=!1,n=0,i=()=>{};if(typeof window==="undefined"||!window.electronAPI?.theme)return()=>{};const o=window.electronAPI.theme,a=r=>{if(!e){const l=factoryPortNormalizeTheme(r);factoryPortPersistTheme(l),t(l)}},s=r=>{n++,a(r)},l=n;try{typeof o.onOmarchyChanged==="function"&&(i=o.onOmarchyChanged(s))}catch{}try{Promise.resolve().then(()=>typeof o.getOmarchy==="function"?o.getOmarchy():null).then(r=>{n===l&&a(r)},()=>{n===l&&a(null)})}catch{a(null)}return()=>{e=!0;try{i?.()}catch{}}};const factoryPortThemeActive=ai(t=>t(factoryPortThemeFollow)&&t(factoryPortThemeSnapshot).available),factoryPortThemeSource=ai(t=>t(factoryPortThemeActive)?t(factoryPortThemeSnapshot).mode:t(ift)),factoryPortNativeFollowAccepted=ai(!1),factoryPortGlassActive=ai(t=>t(factoryPortThemeFollow)===!0&&t(factoryPortThemeSnapshot).available===!0&&t(factoryPortThemeSnapshot).windowMode==="glassy"&&t(factoryPortNativeFollowAccepted)===!0);sft.onMount=`],
   ['derive resolved theme from opt-in source',
-    'const aV=Xn(t=>{const e=t(odt);return e===sC.System?t(sdt):e===sC.Light?"light":e===sC.Dark?"dark":t(sdt)});',
-    'const aV=Xn(t=>{const e=t(factoryPortThemeSource);return e===sC.System?t(sdt):e===sC.Light?"light":e===sC.Dark?"dark":t(sdt)});'],
+    'const $V=ai(t=>{const e=t(ift);return e===hC.System?t(sft):e===hC.Light?"light":e===hC.Dark?"dark":t(sft)});',
+    'const $V=ai(t=>{const e=t(factoryPortThemeSource);return e===hC.System?t(sft):e===hC.Light?"light":e===hC.Dark?"dark":t(sft)});'],
   ['derive palette tokens without changing stored Factory settings',
-    'RUe=Xn(!1),rdf=Xn(t=>{const e=t(aV)==="dark"?Gs.Dark:Gs.Light;return pSe({mode:e,settings:t(kUe)[e]})}),KTi=Xn(t=>t(RUe)?_sl({settings:t(kUe)}):""),',
-    'RUe=Xn(!1),factoryPortEffectiveAppearance=Xn(t=>factoryPortOverlayAppearance(t(kUe),t(factoryPortThemeActive)?t(factoryPortThemeSnapshot):factoryPortThemeEmpty,KR)),rdf=Xn(t=>{const e=t(aV)==="dark"?Gs.Dark:Gs.Light;return pSe({mode:e,settings:t(kUe)[e]})}),KTi=Xn(t=>{if(!t(RUe))return"";const e=_sl({settings:t(factoryPortEffectiveAppearance)});return t(factoryPortGlassActive)?e+factoryPortGlassCss(t(factoryPortThemeSnapshot),factoryPortComposerContrast(t(factoryPortEffectiveAppearance),t(factoryPortThemeSnapshot).mode))+factoryPortNavigationGlassCss:e}),'],
+    'Q$e=ai(!1),Obf=ai(t=>{const e=t($V)==="dark"?Wo.Dark:Wo.Light;return uCe({mode:e,settings:t(H$e)[e]})}),S7i=ai(t=>t(Q$e)?QWa({settings:t(H$e)}):""),',
+    'Q$e=ai(!1),factoryPortEffectiveAppearance=ai(t=>factoryPortOverlayAppearance(t(H$e),t(factoryPortThemeActive)?t(factoryPortThemeSnapshot):factoryPortThemeEmpty,d8)),Obf=ai(t=>{const e=t($V)==="dark"?Wo.Dark:Wo.Light;return uCe({mode:e,settings:t(H$e)[e]})}),S7i=ai(t=>{if(!t(Q$e))return"";const e=QWa({settings:t(factoryPortEffectiveAppearance)});return t(factoryPortGlassActive)?e+factoryPortGlassCss(t(factoryPortThemeSnapshot),factoryPortComposerContrast(t(factoryPortEffectiveAppearance),t(factoryPortThemeSnapshot).mode))+factoryPortNavigationGlassCss:e}),'],
   // Upstream validates, clamps and displays the slider value against one
   // shared bounds object, so raising its max is what lets a stored 150 survive
   // the appearance store, the slider and a theme JSON import.
   ['raise the appearance contrast ceiling to 150',
-    'lrt={min:0,max:100}',
-    'lrt={min:0,max:150}'],
+    'Yrt={min:0,max:100}',
+    'Yrt={min:0,max:150}'],
   // The fill curve is linear in contrast and safe to extend. The text curve is
   // a fixed offset per 50 contrast, so it saturates: past 100 secondary text
   // reaches primary and the disabled label stops reading as disabled. Clamping
   // only the contrast fed to the text branch keeps every text token at its
   // contrast-100 value while fills keep growing.
   ['stop the text contrast curve at the upstream ceiling',
-    'function Jti({contrast:t,mix:e,mode:n}){const i=e[n],o=t/50;',
-    'function Jti({contrast:t,mix:e,mode:n}){const i=e[n],g=e.kind==="text"&&t>100?100:t,o=g/50;'],
+    'function Lti({contrast:t,mix:e,mode:n}){const i=e[n],s=t/50;',
+    'function Lti({contrast:t,mix:e,mode:n}){const i=e[n],g=e.kind==="text"&&t>100?100:t,s=g/50;'],
   ['use temporary source background while following',
-    'YTi=Xn(t=>t(RUe)?Dqt(t(rdf)):void 0),',
-    'YTi=Xn(t=>{if(!t(RUe))return;return t(factoryPortThemeActive)?t(factoryPortThemeSnapshot).background:Dqt(t(rdf))}),'],
+    'C7i=ai(t=>t(Q$e)?CVt(t(Obf)):void 0),',
+    'C7i=ai(t=>{if(!t(Q$e))return;return t(factoryPortThemeActive)?t(factoryPortThemeSnapshot).background:CVt(t(Obf))}),'],
   ['sync Electron native theme using effective preference',
-    'themePreference:i.get(odt)',
+    'themePreference:i.get(ift)',
     'themePreference:i.get(factoryPortThemeSource)'],
   ['observe effective theme source changes and sync native follow opt-in',
-    'const r=i.sub(aV,s),a=i.sub(odt,s),l=i.sub(YTi,s);return()=>{r(),a(),l()}',
-    'const r=i.sub(aV,s),a=i.sub(odt,s),l=i.sub(YTi,s),g=()=>factoryPortSyncNativeFollow(i);g();const f=i.sub(factoryPortThemeFollow,g),factoryPortMenuStop=factoryPortMountApplicationMenu(window.electronAPI?.applicationMenu);return()=>{factoryPortMenuStop();r(),a(),l(),f(),factoryPortSyncNativeFollow(i,!1)}'],
+    'const r=i.sub($V,o),a=i.sub(ift,o),l=i.sub(C7i,o);return()=>{r(),a(),l()}',
+    'const r=i.sub($V,o),a=i.sub(ift,o),l=i.sub(C7i,o),g=()=>factoryPortSyncNativeFollow(i);g();const f=i.sub(factoryPortThemeFollow,g),factoryPortMenuStop=factoryPortMountApplicationMenu(window.electronAPI?.applicationMenu);return()=>{factoryPortMenuStop();r(),a(),l(),f(),factoryPortSyncNativeFollow(i,!1)}'],
   ['Appearance screen reads follow state and grows its memo cache',
-    'function X6f(){const t=H.c(263),{t:e}=fe("settings"),[n,i]=nr(kUe),{theme:o,themePreference:s,setThemePreference:r}=kM(),',
-    'function X6f(){const t=H.c(266),{t:e}=fe("settings"),[n,i]=nr(kUe),[factoryPortFollow,setFactoryPortFollow]=nr(factoryPortThemeFollow),[factoryPortState]=nr(factoryPortThemeSnapshot),{theme:o,themePreference:s,setThemePreference:r}=kM(),'],
+    'function lUf(){const t=Q.c(263),{t:e}=pe("settings"),[n,i]=Zo(H$e),{theme:s,themePreference:o,setThemePreference:r}=MM(),',
+    'function lUf(){const t=Q.c(266),{t:e}=pe("settings"),[n,i]=Zo(H$e),[factoryPortFollow,setFactoryPortFollow]=Zo(factoryPortThemeFollow),[factoryPortState]=Zo(factoryPortThemeSnapshot),{theme:s,themePreference:o,setThemePreference:r}=MM(),'],
   ['pass follow state into the theme editor',
-    'let X;t[46]!==a||t[47]!==l||t[48]!==O||t[49]!==Y?(X=c.jsx(U6f,{mode:a,onChange:Y,onChoose:O,theme:l},a),t[46]=a,t[47]=l,t[48]=O,t[49]=Y,t[50]=X):X=t[50];',
-    'let X;t[46]!==a||t[47]!==l||t[48]!==O||t[49]!==Y||t[263]!==factoryPortFollow||t[264]!==factoryPortState||t[265]!==setFactoryPortFollow?(X=c.jsx(U6f,{mode:a,onChange:Y,onChoose:O,theme:l,factoryPortFollow,factoryPortState,setFactoryPortFollow},a),t[46]=a,t[47]=l,t[48]=O,t[49]=Y,t[263]=factoryPortFollow,t[264]=factoryPortState,t[265]=setFactoryPortFollow,t[50]=X):X=t[50];'],
+    'let Z;t[46]!==a||t[47]!==l||t[48]!==O||t[49]!==K?(Z=d.jsx(YFf,{mode:a,onChange:K,onChoose:O,theme:l},a),t[46]=a,t[47]=l,t[48]=O,t[49]=K,t[50]=Z):Z=t[50];',
+    'let Z;t[46]!==a||t[47]!==l||t[48]!==O||t[49]!==K||t[263]!==factoryPortFollow||t[264]!==factoryPortState||t[265]!==setFactoryPortFollow?(Z=d.jsx(YFf,{mode:a,onChange:K,onChoose:O,theme:l,factoryPortFollow,factoryPortState,setFactoryPortFollow},a),t[46]=a,t[47]=l,t[48]=O,t[49]=K,t[263]=factoryPortFollow,t[264]=factoryPortState,t[265]=setFactoryPortFollow,t[50]=Z):Z=t[50];'],
   ['theme editor accepts follow state and grows its memo cache',
-    'function U6f(t){const e=H.c(206),{mode:n,onChange:i,onChoose:o,theme:s}=t,{t:r}=fe("settings"),',
-    'function U6f(t){const e=H.c(211),{mode:n,onChange:i,onChoose:o,theme:s,factoryPortFollow,factoryPortState,setFactoryPortFollow}=t,{t:r}=fe("settings"),'],
+    'function YFf(t){const e=Q.c(206),{mode:n,onChange:i,onChoose:s,theme:o}=t,{t:r}=pe("settings"),',
+    'function YFf(t){const e=Q.c(211),{mode:n,onChange:i,onChoose:s,theme:o,factoryPortFollow,factoryPortState,setFactoryPortFollow}=t,{t:r}=pe("settings"),'],
   ['memoize the follow row from its three controlled props',
-    'const{palette:b}=y;let S;if(e[11]!==n||e[12]!==s.preset){',
-    'const{palette:b}=y;let factoryPortThemeRow;e[206]!==factoryPortFollow||e[207]!==factoryPortState||e[208]!==setFactoryPortFollow?(factoryPortThemeRow=factoryPortBuildThemeRow(factoryPortFollow,factoryPortState,setFactoryPortFollow),e[206]=factoryPortFollow,e[207]=factoryPortState,e[208]=setFactoryPortFollow,e[209]=factoryPortThemeRow):factoryPortThemeRow=e[209];let S;if(e[11]!==n||e[12]!==s.preset){'],
+    'const{palette:b}=y;let S;if(e[11]!==n||e[12]!==o.preset){',
+    'const{palette:b}=y;let factoryPortThemeRow;e[206]!==factoryPortFollow||e[207]!==factoryPortState||e[208]!==setFactoryPortFollow?(factoryPortThemeRow=factoryPortBuildThemeRow(factoryPortFollow,factoryPortState,setFactoryPortFollow),e[206]=factoryPortFollow,e[207]=factoryPortState,e[208]=setFactoryPortFollow,e[209]=factoryPortThemeRow):factoryPortThemeRow=e[209];let S;if(e[11]!==n||e[12]!==o.preset){'],
   ['place the follow row immediately before the preset row',
-    'let Xe;e[183]!==Z||e[184]!==de||e[185]!==we||e[186]!==ke||e[187]!==ze||e[188]!==Ve?(Xe=c.jsxs(S1,{children:[Z,ne,de,Ae,we,_e,ke,Ce,ze,$e,Ve]}),e[183]=Z,e[184]=de,e[185]=we,e[186]=ke,e[187]=ze,e[188]=Ve,e[189]=Xe):Xe=e[189];',
-    'let Xe;e[183]!==Z||e[184]!==de||e[185]!==we||e[186]!==ke||e[187]!==ze||e[188]!==Ve||e[210]!==factoryPortThemeRow?(Xe=c.jsxs(S1,{children:[factoryPortThemeRow,Z,ne,de,Ae,we,_e,ke,Ce,ze,$e,Ve]}),e[183]=Z,e[184]=de,e[185]=we,e[186]=ke,e[187]=ze,e[188]=Ve,e[210]=factoryPortThemeRow,e[189]=Xe):Xe=e[189];'],
+    'let Je;e[183]!==X||e[184]!==ve||e[185]!==be||e[186]!==_e||e[187]!==qe||e[188]!==We?(Je=d.jsxs(u1,{children:[X,ne,ve,ce,be,ke,_e,Ee,qe,Fe,We]}),e[183]=X,e[184]=ve,e[185]=be,e[186]=_e,e[187]=qe,e[188]=We,e[189]=Je):Je=e[189];',
+    'let Je;e[183]!==X||e[184]!==ve||e[185]!==be||e[186]!==_e||e[187]!==qe||e[188]!==We||e[210]!==factoryPortThemeRow?(Je=d.jsxs(u1,{children:[factoryPortThemeRow,X,ne,ve,ce,be,ke,_e,Ee,qe,Fe,We]}),e[183]=X,e[184]=ve,e[185]=be,e[186]=_e,e[187]=qe,e[188]=We,e[210]=factoryPortThemeRow,e[189]=Je):Je=e[189];'],
   ['mark the real sidebar pane without changing its layout or interactions',
-    'c.jsx(WLd,{$background:a,$borderRight:l,"data-testid":i',
-    'c.jsx(WLd,{$background:a,$borderRight:l,"data-factory-port-sidebar-surface":!0,"data-testid":i'],
+    'd.jsx(vKd,{$background:a,$borderRight:l,"data-testid":i',
+    'd.jsx(vKd,{$background:a,$borderRight:l,"data-factory-port-sidebar-surface":!0,"data-testid":i'],
   ['mark the real title-bar painter without changing its native drag regions',
-    'c.jsx(kt,{...ie,"data-windows-title-bar-v2":!0,flexShrink:0,children:',
-    'c.jsx(kt,{...ie,"data-factory-port-titlebar-surface":!0,"data-windows-title-bar-v2":!0,flexShrink:0,children:'],
+    'd.jsx(Tt,{...ie,"data-windows-title-bar-v2":!0,flexShrink:0,children:',
+    'd.jsx(Tt,{...ie,"data-factory-port-titlebar-surface":!0,"data-windows-title-bar-v2":!0,flexShrink:0,children:'],
   // The composer panel paints no fill of its own and marks its edge with the
   // border token only. Over a glassy frame the panel shows the .65 tint over
   // the desktop wallpaper, and every border token is mixed from the palette
@@ -253,16 +253,16 @@ export const rendererChanges = [
   // strong token above a contrast of 100, while the panel keeps upstream's
   // transparent background and its border at or below 100.
   //
-  // Two components draw that panel. VE is the stacked panel the new-session
+  // Two components draw that panel. rjd is the stacked panel the new-session
   // composer and its banners use (border: 1px solid var(--border-1), no fill);
-  // OLa is the card the session composer uses. Both carry the same marker, so
+  // Eyl is the card the session composer uses. Both carry the same marker, so
   // the one rule strengthens whichever of them is on screen.
   ['mark the stacked composer panels the new-session view draws',
-    'c.jsx(F6d,{"data-composer-setup-card":!0,"data-testid":"composer-setup-card",direction:"column",children:n})',
-    'c.jsx(F6d,{"data-composer-setup-card":!0,"data-factory-port-composer-surface":!0,"data-testid":"composer-setup-card",direction:"column",children:n})'],
+    'd.jsx(rjd,{"data-composer-setup-card":!0,"data-testid":"composer-setup-card",direction:"column",children:n})',
+    'd.jsx(rjd,{"data-composer-setup-card":!0,"data-factory-port-composer-surface":!0,"data-testid":"composer-setup-card",direction:"column",children:n})'],
   ['mark the composer card the session view draws',
-    'c.jsxs(Xal,{ref:Pn,$dragging:pf,$floating:Kt,$suggestionsOpen:Xf,borderRadius:x1,"data-composer-surface":!0,',
-    'c.jsxs(Xal,{ref:Pn,$dragging:pf,$floating:Kt,$suggestionsOpen:Xf,borderRadius:x1,"data-composer-surface":!0,"data-factory-port-composer-surface":!0,'],
+    'd.jsxs(Eyl,{ref:Rn,$dragging:Tc,$floating:gn,$suggestionsOpen:Bp,borderRadius:Nu,"data-composer-surface":!0,',
+    'd.jsxs(Eyl,{ref:Rn,$dragging:Tc,$floating:gn,$suggestionsOpen:Bp,borderRadius:Nu,"data-composer-surface":!0,"data-factory-port-composer-surface":!0,'],
   ...sidebarFadeChanges,
   ...glassyNavigationChanges,
 ];

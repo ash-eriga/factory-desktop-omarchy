@@ -1,5 +1,5 @@
 // Guards the Linux port's main-process patch recipe against the real,
-// checksum-pinned upstream 1.9.0 payload.
+// checksum-pinned upstream 1.10.0 payload.
 //
 // These tests are deliberately not fixtures: they load the actual unpatched
 // bundle, require every anchor to match it exactly once, apply the recipe,
@@ -23,10 +23,10 @@ import {
 import { themeMainChanges, diagnoseThemeMainHelpers } from '../tools/theme-main-patches.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const APP = path.join(ROOT, 'build', 'upstream-pristine-1.9.0', 'app');
+const APP = path.join(ROOT, 'build', 'upstream-pristine-1.10.0', 'app');
 const BUILD = path.join(APP, '.vite', 'build');
 const RENDERER_DIR = path.join(APP, '.vite', 'renderer', 'main_window');
-const SKIP = `payload ${APP} not present; recipe unvalidated against 1.9.0`;
+const SKIP = `payload ${APP} not present; recipe unvalidated against 1.10.0`;
 
 const present = await access(APP).then(() => true, () => false);
 
@@ -54,9 +54,9 @@ async function discover() {
 let up = null;
 if (present) up = await discover();
 
-test('payload identity and versions.json names for 1.9.0', { skip: present ? false : SKIP }, async () => {
+test('payload identity and versions.json names for 1.10.0', { skip: present ? false : SKIP }, async () => {
   const manifest = JSON.parse(await readFile(path.join(APP, 'package.json'), 'utf8'));
-  assert.equal(manifest.version, '1.9.0', 'fixture must be the inspected 1.9.0 payload');
+  assert.equal(manifest.version, '1.10.0', 'fixture must be the inspected 1.10.0 payload');
   const versions = JSON.parse(await readFile(path.join(ROOT, 'versions.json'), 'utf8'));
   assert.equal(versions.desktop, manifest.version);
   assert.equal(versions.lifecycle, `.vite/build/${up.lifecycleName}`);
@@ -65,7 +65,7 @@ test('payload identity and versions.json names for 1.9.0', { skip: present ? fal
   assert.equal(versions.upstreamElectron, manifest.devDependencies.electron);
 });
 
-test('every patch anchor matches the real unpatched 1.9.0 source exactly once', { skip: present ? false : SKIP }, () => {
+test('every patch anchor matches the real unpatched 1.10.0 source exactly once', { skip: present ? false : SKIP }, () => {
   assert.deepEqual(diagnose(up.lifecycle), [], 'main-process anchors drifted');
   assert.deepEqual(diagnose(up.preload, preloadChanges), []);
   assert.deepEqual(diagnose(up.renderer, rendererChanges), [], 'renderer anchor drifted');
@@ -133,9 +133,9 @@ test('upstream native Linux branches are present and stay enabled', { skip: pres
 test('the real patched billing hook pauses when hidden or unfocused', { skip: present ? false : SKIP }, () => {
   const patchedRenderer = patch(up.renderer, rendererChanges);
   const start = patchedRenderer.indexOf('function factoryLinuxBillingFocusSnapshot');
-  const end = patchedRenderer.indexOf('Ro(s,r)}', start);
+  const end = patchedRenderer.indexOf('xs(o,r)}', start);
   assert.ok(start !== -1 && end !== -1, 'patched hook not found in the real renderer');
-  const segment = patchedRenderer.slice(start, end + 'Ro(s,r)}'.length);
+  const segment = patchedRenderer.slice(start, end + 'xs(o,r)}'.length);
 
   class FakeEventTarget {
     listeners = new Map();
@@ -153,7 +153,7 @@ test('the real patched billing hook pauses when hidden or unfocused', { skip: pr
   let focused = true;
   let airgap = false;
   const store = { notifications: 0 };
-  const hooks = vm.runInNewContext(`${segment}\n({billingLimits:dFe,snapshot:factoryLinuxBillingFocusSnapshot})`, {
+  const hooks = vm.runInNewContext(`${segment}\n({billingLimits:yUe,snapshot:factoryLinuxBillingFocusSnapshot})`, {
     Symbol,
     P: { useSyncExternalStore(subscribe, get) {
       if (subscribe !== store.subscribe) {
@@ -164,10 +164,10 @@ test('the real patched billing hook pauses when hidden or unfocused', { skip: pr
       return get();
     } },
     window, document,
-    H: { c: () => [Symbol.for('react.memo_cache_sentinel'), null, Symbol.for('react.memo_cache_sentinel')] },
-    xu: () => airgap,
-    Vn: { billing: { tokenLimits: ['billing', 'tokenLimits'] } },
-    Ro: (query, options) => ({ query, options }),
+    Q: { c: () => [Symbol.for('react.memo_cache_sentinel'), null, Symbol.for('react.memo_cache_sentinel')] },
+    Mu: () => airgap,
+    Xn: { billing: { tokenLimits: ['billing', 'tokenLimits'] } },
+    xs: (query, options) => ({ query, options }),
   });
 
   assert.equal(hooks.billingLimits().query.enabled, true);
@@ -190,14 +190,14 @@ test('the real patched billing hook pauses when hidden or unfocused', { skip: pr
   // Control: the same mocks against the unpatched real hook show the test
   // detects an unpatched bundle.
   const unpatched = rendererChanges[0][1];
-  const unpatchedHooks = vm.runInNewContext(`${unpatched}\n({billingLimits:dFe})`, {
+  const unpatchedHooks = vm.runInNewContext(`${unpatched}\n({billingLimits:yUe})`, {
     Symbol,
     P: {},
     window, document,
-    H: { c: () => [Symbol.for('react.memo_cache_sentinel'), null, Symbol.for('react.memo_cache_sentinel')] },
-    xu: () => false,
-    Vn: { billing: { tokenLimits: ['billing', 'tokenLimits'] } },
-    Ro: (query, options) => ({ query, options }),
+    Q: { c: () => [Symbol.for('react.memo_cache_sentinel'), null, Symbol.for('react.memo_cache_sentinel')] },
+    Mu: () => false,
+    Xn: { billing: { tokenLimits: ['billing', 'tokenLimits'] } },
+    xs: (query, options) => ({ query, options }),
   });
   document.visibilityState = 'hidden'; document.dispatchEvent('visibilitychange');
   const hidden = unpatchedHooks.billingLimits();
@@ -262,7 +262,7 @@ test('the real theme bridge integration validates only trusted main frames', { s
     io: new Set([trusted.owner, wrongUrl.owner]),
     Zo: sender => !sender.isDestroyed() && !sender.isCrashed(),
     Bn: () => windows,
-    F3e: () => '#17181c',
+    a5e: () => '#17181c',
   };
   vm.runInNewContext(integration, context);
   await Promise.resolve();
@@ -295,9 +295,9 @@ test('the real integration drives native transparency per followed window', { sk
   assert.ok(patchedLifecycle.includes('transparent:process.platform==="linux"||void 0,titleBarStyle:"hidden",titleBarOverlay:t?'),
     'Linux main windows are not created transparent-capable');
   assert.equal(
-    patchedLifecycle.split('a.on("resize",()=>{xc&&a.setBackgroundColor(xc)})').length - 1, 1,
+    patchedLifecycle.split('a.on("resize",()=>{Rc&&a.setBackgroundColor(Rc)})').length - 1, 1,
     'the vendor resize repaint must stay intact; the port re-glasses through its own listener');
-  assert.ok(patchedLifecycle.includes('U3e(k,W);process.platform==="linux"&&factoryLinuxOmarchyTrack&&factoryLinuxOmarchyTrack(k,W)'),
+  assert.ok(patchedLifecycle.includes('c5e(k,W);process.platform==="linux"&&factoryLinuxOmarchyTrack&&factoryLinuxOmarchyTrack(k,W)'),
     'the vendor background IPC must keep vendor nme behavior first');
   assert.ok(patchedLifecycle.includes('factory-linux-theme:follow'),
     'the follow channel is missing from the patched lifecycle');
@@ -368,7 +368,7 @@ test('the real integration drives native transparency per followed window', { sk
     io: registered,
     Zo: sender => !sender.isDestroyed() && !sender.isCrashed(),
     Bn: () => windows,
-    F3e: () => '#17181c',
+    a5e: () => '#17181c',
   };
   vm.runInNewContext(integration, context);
   await Promise.resolve();

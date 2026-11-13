@@ -676,12 +676,12 @@ test('negative control: real upstream auto-start abandons a first relay error', 
   const source = remoteControlRendererChanges.find(([name]) => name.startsWith('recover the existing'))[1];
   assert.ok(upstream.includes(source));
   let starts = 0;
-  const run = vm.runInNewContext(`${source};Ae`, {
+  const run = vm.runInNewContext(`${source};ce`, {
     window: { electronAPI: { getRemoteAccessEnabled: async () => true, getLocalComputerId: async () => 'test' } },
-    _: { current: true }, lo: 'local', re: { getDaemonConnection: () => ({
+    _: { current: true }, us: 'local', ae: { getDaemonConnection: () => ({
       getRelayStatus: async () => ({ connected: false }),
       startRelay: async () => { starts++; throw new Error('simulated transient error'); },
-    }) }, Esu: 10, Isu: 1000, et: () => {},
+    }) }, g0u: 10, h0u: 1000, et: () => {},
   });
   await run(); assert.equal(starts, 1, 'vendor returns instead of retrying after failure');
 });
@@ -694,16 +694,16 @@ test('negative control: real upstream auto-start keeps the relay on the deleted 
   // at the id the relay serves, so it does nothing and the new computer is
   // unreachable although Remote Control is on.
   const calls = [];
-  const run = vm.runInNewContext(`${source};Ae`, {
+  const run = vm.runInNewContext(`${source};ce`, {
     window: { electronAPI: {
       getRemoteAccessEnabled: async () => true,
       getLocalComputerId: async () => 'new-computer',
     } },
-    _: { current: true }, lo: 'local', re: { getDaemonConnection: () => ({
+    _: { current: true }, us: 'local', ae: { getDaemonConnection: () => ({
       getRelayStatus: async () => ({ connected: true, computerId: 'old-computer' }),
       startRelay: async () => { calls.push('start'); },
       stopRelay: async () => { calls.push('stop'); },
-    }) }, Esu: 10, Isu: 1000, et: () => {},
+    }) }, g0u: 10, h0u: 1000, et: () => {},
   });
   await run();
   assert.deepEqual(calls, [], 'upstream neither stops nor starts the connected relay');
@@ -729,13 +729,13 @@ test('the patched renderer wires id change notifications to the recovery', sourc
       },
       daemon: { onAvailable: () => () => {} },
     } },
-    Ae: () => h.recovery.request(),
-    re: { hasMachine: () => true, getDaemonConnection: () => ({ isFullyConnected: () => true, getRelayStatus: async () => h.state.relay ? { connected: true, computerId: h.state.relayId } : { connected: false }, startRelay: h.connection.startRelay, stopRelay: h.connection.stopRelay, on: () => {}, off: () => {} }), on: () => {}, off: () => {} },
-    lo: 'local', pe: () => {}, xe: () => {},
+    ce: () => h.recovery.request(),
+    ae: { hasMachine: () => true, getDaemonConnection: () => ({ isFullyConnected: () => true, getRelayStatus: async () => h.state.relay ? { connected: true, computerId: h.state.relayId } : { connected: false }, startRelay: h.connection.startRelay, stopRelay: h.connection.stopRelay, on: () => {}, off: () => {} }), on: () => {}, off: () => {} },
+    us: 'local', ge: () => {}, we: () => {},
     factoryPortObserveRelay,
     factoryPortRecovery: h.recovery,
-    ji: { MachineAdded: 'added', MachineRemoved: 'removed', RelayStatusChanged: 'relay' },
-    bh: { Connected: 'connected', Disconnected: 'disconnected' },
+    qi: { MachineAdded: 'added', MachineRemoved: 'removed', RelayStatusChanged: 'relay' },
+    Fp: { Connected: 'connected', Disconnected: 'disconnected' },
   };
   vm.createContext(context);
   vm.runInNewContext(`${patched.slice(start, end + 'factoryPortRecovery.notify);'.length)}\n`
@@ -754,8 +754,8 @@ test('the patched renderer wires id change notifications to the recovery', sourc
 // Execute the real manual-enable hook, not a parallel implementation of its
 // preference/relay transaction. Only its services and React hooks are fixtures.
 function manualHook(source, register, staleStarts = 0) {
-  const start = source.indexOf('function sTn(){');
-  const end = source.indexOf('const rTn="factory-oauth"', start);
+  const start = source.indexOf('function RRn(){');
+  const end = source.indexOf('function svo(t){', start);
   assert.ok(start >= 0 && end > start);
   const events = [];
   const state = { enabled: false, connected: false, changing: false };
@@ -769,12 +769,12 @@ function manualHook(source, register, staleStarts = 0) {
     getRelayStatus: async () => ({ connected: state.connected }),
   };
   const store = { subscribe: () => () => {}, getSnapshot: () => ({}), patch: () => {} };
-  const hook = vm.runInNewContext(`${source.slice(start, end)};sTn()`, {
-    fe: () => ({ t: key => key }),
-    Ps: () => ({ getDaemonConnection: () => connection }),
-    lo: 'local', es: () => true,
-    _Hu: () => store,
-    D4i: () => ({
+  const hook = vm.runInNewContext(`${source.slice(start, end)};RRn()`, {
+    pe: () => ({ t: key => key }),
+    Oo: () => ({ getDaemonConnection: () => connection }),
+    us: 'local', Xs: () => true,
+    Bnf: () => store,
+    aRi: () => ({
       getEnabled: async () => state.enabled,
       setEnabled: async value => { events.push(`preference:${value}`); state.enabled = value; },
     }),
@@ -791,10 +791,10 @@ function manualHook(source, register, staleStarts = 0) {
     factoryPortLocalRelayRecovery: { manual: () => ({
       settled: Promise.resolve(), release: () => events.push('release'),
     }) },
-    wHu: 90000, et: () => {}, factoryPortStartRelay,
-    Dtn: status => status,
-    bx: class RelayTimeout extends Error {},
-    jZ: class RelayError extends Error {
+    knf: 90000, et: () => {}, factoryPortStartRelay,
+    esn: status => status,
+    Cx: class RelayTimeout extends Error {},
+    kee: class RelayError extends Error {
       constructor(arg) {
         const shape = typeof arg === 'string' ? { message: arg } : arg;
         super(shape.cause?.message ?? shape.message ?? 'relay failed');
@@ -802,13 +802,13 @@ function manualHook(source, register, staleStarts = 0) {
         this.cause = shape.cause;
       }
     },
-    Mn: class RelayConnectError extends Error {
+    xn: class RelayConnectError extends Error {
       constructor(message, options) {
         super(message);
         this.cause = options?.cause;
       }
     },
-    FAe: { SavePreference: 'preference', Relay: 'relay' },
+    Yve: { SavePreference: 'preference', Relay: 'relay' },
   });
   return { hook, state, events, snippet: source.slice(start, end) };
 }

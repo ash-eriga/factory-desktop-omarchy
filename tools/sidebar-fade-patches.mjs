@@ -41,13 +41,13 @@ export const sidebarMaskCss = `
 
 export const sidebarFadeChanges = [
   // The marker belongs to the session-list scroll root, the styled Radix Root
-  // the session-list wrapper (`JPd`) renders. 1.9.0 gives the session list a
-  // dedicated root (`VPd` over `hgt`), so the marker can sit on that root
+  // the session-list wrapper renders. 1.10.0 gives the session list a
+  // dedicated root (`AWd` over `h1t`), so the marker can sit on that root
   // without touching the shared scroll areas.
   ['mask only the session-list viewport instead of painting rectangular edge overlays',
-    'const VPd=J(hgt)`',
-    `const VPd=J(hgt).attrs({"data-factory-port-sidebar-scroll":!0})\`${sidebarMaskCss}`],
+    'const AWd=J(h1t)`',
+    `const AWd=J(h1t).attrs({"data-factory-port-sidebar-scroll":!0})\`${sidebarMaskCss}`],
   ['reuse upstream edge observers for continuous sidebar mask depths',
-    'B={end:k<R-IJn,start:k>IJn};m(M=>',
-    'B={end:k<R-IJn,start:k>IJn};if(!S)factoryPortUpdateSidebarMask(b,k,R);m(M=>'],
+    'B={end:k<R-Cti,start:k>Cti};m(M=>',
+    'B={end:k<R-Cti,start:k>Cti};if(!S)factoryPortUpdateSidebarMask(b,k,R);m(M=>'],
 ];

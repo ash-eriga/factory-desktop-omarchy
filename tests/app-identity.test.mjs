@@ -256,25 +256,25 @@ test('the window title carries the port name and keeps the session title',
 
     // The renderer owns the window title: Electron propagates a page title
     // to the native window.
-    const start = patched.indexOf('function KQd(');
-    const end = patched.indexOf('function YQd(', start);
+    const start = patched.indexOf('function btu(');
+    const end = patched.indexOf('function Stu(', start);
     assert.ok(start > 0 && end > start, 'the title hook was not found');
     const hook = patched.slice(start, end);
-    const fallback = patched.match(/iCi="([^"]+)"/)?.[1];
+    const fallback = patched.match(/EEi="([^"]+)"/)?.[1];
     assert.equal(fallback, PRODUCT_NAME, 'the default title must be the port name');
 
     const run = props => {
       let cleanup;
       const context = {
         document: { title: '' },
-        iCi: fallback,
-        Po: () => () => {},
-        rZo: {},
-        H: { c: n => Array(n) },
-        on: effect => { cleanup = effect(); },
+        EEi: fallback,
+        Fs: () => () => {},
+        ooo: {},
+        Q: { c: n => Array(n) },
+        en: effect => { cleanup = effect(); },
         props,
       };
-      vm.runInNewContext(`${hook};KQd(props);`, context, { timeout: 1000 });
+      vm.runInNewContext(`${hook};btu(props);`, context, { timeout: 1000 });
       return { context, cleanup: () => cleanup() };
     };
 

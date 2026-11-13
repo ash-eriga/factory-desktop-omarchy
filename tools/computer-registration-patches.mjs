@@ -184,8 +184,8 @@ export function factoryPortCreateComputerRegistration({
 // authority for what the attempt does.
 const registrationInstance = `const factoryPortComputerRegistration=factoryPortCreateComputerRegistration({
 getToken:()=>r.getAuthToken(r.getRuntimeAuthConfig()),
-getLocalComputerId:()=>Ote(),
-register:token=>jte(token),
+getLocalComputerId:()=>tne(),
+register:token=>sne(token),
 onIdChanged:(computerId,previousComputerId)=>{hi("computer:localIdChanged",{computerId,previousComputerId})},
 logInfo:(message,details)=>r.logInfo(message,details),
 logWarn:(message,details)=>r.logWarn(message,details),
@@ -197,22 +197,22 @@ export const computerRegistrationMainChanges = [
   // scope, so the startup path, the sign-in paths and the IPC handler all
   // reach the same instance.
   ['desktop computer registration driver',
-    'async function Ote(){if(!r.getHostedServicesEnabled())return null;',
-    `${factoryPortCreateComputerRegistration.toString()}\n${registrationInstance}async function Ote(){if(!r.getHostedServicesEnabled())return null;`],
+    'async function tne(){if(!r.getHostedServicesEnabled())return null;',
+    `${factoryPortCreateComputerRegistration.toString()}\n${registrationInstance}async function tne(){if(!r.getHostedServicesEnabled())return null;`],
   // Upstream's registration function now accepts the credentials the driver
   // already read. Upstream keeps the hosted-services gate and the
   // missing-credentials decision; only the repeated credential read is
   // gone, so one read serves both the driver and the registration.
   ['reuse the credentials the registration driver already read',
-    'async function jte(){if(r.getHostedServicesEnabled())try{const e=await r.getAuthToken(r.getRuntimeAuthConfig());',
-    'async function jte(factoryPortAuthToken){if(r.getHostedServicesEnabled())try{const e=factoryPortAuthToken===void 0?await r.getAuthToken(r.getRuntimeAuthConfig()):factoryPortAuthToken;'],
+    'async function sne(){if(r.getHostedServicesEnabled())try{const e=await r.getAuthToken(r.getRuntimeAuthConfig());',
+    'async function sne(factoryPortAuthToken){if(r.getHostedServicesEnabled())try{const e=factoryPortAuthToken===void 0?await r.getAuthToken(r.getRuntimeAuthConfig()):factoryPortAuthToken;'],
   // Upstream's startup attempt, now routed through the driver: same call,
   // same upstream function, one shared instance. The driver never skips it
   // because a local id exists, so upstream's verification of an existing
   // registration, its repair of a missing host id and its recovery of a
   // record the backend deleted all still run.
   ['run the startup registration through the driver',
-    'jte(),r.startupTracker.beginPhase("daemon_start")',
+    'sne(),r.startupTracker.beginPhase("daemon_start")',
     'factoryPortComputerRegistration.ensure(),r.startupTracker.beginPhase("daemon_start")'],
   // The missing link: the browser sign-in stores the credentials and then
   // tells the renderer that the account is ready. This is the first-login
@@ -225,8 +225,8 @@ export const computerRegistrationMainChanges = [
   // The same for the customer-owned deployment sign-in, which commits its
   // credentials through its own session object.
   ['run the registration again once the customer sign-in completes',
-    'await R(),await Xg();const{user:k}=await kw();if(!k)throw new r.MetaError("Could not load the signed-in user.");hi("auth:success",{user:k})',
-    'await R(),await Xg();factoryPortComputerRegistration.ensure({force:!0});const{user:k}=await kw();if(!k)throw new r.MetaError("Could not load the signed-in user.");hi("auth:success",{user:k})'],
+    'await R(),await dy();const{user:k}=await Hw();if(!k)throw new r.MetaError("Could not load the signed-in user.");hi("auth:success",{user:k})',
+    'await R(),await dy();factoryPortComputerRegistration.ensure({force:!0});const{user:k}=await Hw();if(!k)throw new r.MetaError("Could not load the signed-in user.");hi("auth:success",{user:k})'],
   // The local computer id is what the renderer needs. A registered computer
   // is answered straight from the local configuration, exactly as upstream
   // does, so the steady state costs no extra work. Only an unregistered
@@ -238,8 +238,8 @@ export const computerRegistrationMainChanges = [
   // upstream to verify/repair a record deleted after login, even within
   // the cooldown. Merely opening settings does not force that repair.
   ['settle the local computer id before reporting it',
-    'A.ipcMain.handle("computer:getLocalId",async()=>Ote())',
-    'A.ipcMain.handle("computer:getLocalId",async(event,options)=>{if(options?.register===!0){await factoryPortComputerRegistration.ensure({force:!0});await factoryPortComputerRegistration.settled();return Ote()}const computerId=await Ote();if(computerId)return computerId;await factoryPortComputerRegistration.ensure();await factoryPortComputerRegistration.settled();return Ote()})'],
+    'A.ipcMain.handle("computer:getLocalId",async()=>tne())',
+    'A.ipcMain.handle("computer:getLocalId",async(event,options)=>{if(options?.register===!0){await factoryPortComputerRegistration.ensure({force:!0});await factoryPortComputerRegistration.settled();return tne()}const computerId=await tne();if(computerId)return computerId;await factoryPortComputerRegistration.ensure();await factoryPortComputerRegistration.settled();return tne()})'],
 ];
 
 // Only an explicit action asks upstream to verify and repair a deleted
@@ -250,26 +250,26 @@ export const computerRegistrationPreloadChanges = [
   // serving the old id until it is restarted. The main process broadcasts
   // the replacement; the renderer decides what to do with it.
   ['forward the local computer id change notification',
-    'getLocalHostId:()=>F.ipcRenderer.invoke("computer:getLocalHostId")',
-    'onLocalComputerIdChanged:A=>{const e=(t,n)=>A(n);return F.ipcRenderer.on("computer:localIdChanged",e),()=>F.ipcRenderer.removeListener("computer:localIdChanged",e)},getLocalHostId:()=>F.ipcRenderer.invoke("computer:getLocalHostId")'],
+    'getLocalHostId:()=>b.ipcRenderer.invoke("computer:getLocalHostId")',
+    'onLocalComputerIdChanged:A=>{const e=(t,n)=>A(n);return b.ipcRenderer.on("computer:localIdChanged",e),()=>b.ipcRenderer.removeListener("computer:localIdChanged",e)},getLocalHostId:()=>b.ipcRenderer.invoke("computer:getLocalHostId")'],
   ['forward the explicit computer registration request',
-    'getLocalComputerId:()=>F.ipcRenderer.invoke("computer:getLocalId")',
-    'getLocalComputerId:options=>F.ipcRenderer.invoke("computer:getLocalId",options)'],
+    'getLocalComputerId:()=>b.ipcRenderer.invoke("computer:getLocalId")',
+    'getLocalComputerId:options=>b.ipcRenderer.invoke("computer:getLocalId",options)'],
 ];
 
 export const computerRegistrationRendererChanges = [
   ['offer explicit registration when this computer is absent from the list',
-    'function GCs(){',
+    'function h_o(){',
     `function factoryPortRegisterThisComputer({onRegistered}){
-const[busy,setBusy]=P.useState(!1),{showError}=ds();
-return c.jsxs(nl,{title:"This Computer",description:"This computer is not listed in your account. Register it to make it available here. Remote Control stays off until you enable it.",children:[c.jsx(Qe,{disabled:busy,onClick:async()=>{
+const[busy,setBusy]=P.useState(!1),{showError}=uo();
+return d.jsxs(Va,{title:"This Computer",description:"This computer is not listed in your account. Register it to make it available here. Remote Control stays off until you enable it.",children:[d.jsx(Ge,{disabled:busy,onClick:async()=>{
 if(busy)return;setBusy(!0);
 try{const id=await window.electronAPI?.getLocalComputerId?.({register:!0});if(!id)throw new Error("Computer registration did not complete. Try again.");await onRegistered(id)}
 catch(error){showError(error instanceof Error?error:new Error("Computer registration failed."),{description:"Failed to register this computer."})}
 finally{setBusy(!1)}
 },variant:Le.Primary,children:busy?"Registering…":"Register this computer"})]})
 }
-function GCs(){`],
+function h_o(){`],
   // The settings page resolves the local computer id once per mount and
   // needs the account's computer list to match it. When the id only appears
   // after the registration, the list fetched before that point is stale, so
@@ -283,11 +283,11 @@ function GCs(){`],
   // clears the local computer id. The ref is declared, not assigned: the
   // renderer bundle is an ES module, where an undeclared assignment throws.
   ['refresh the computer list when the local computer id appears',
-    '[B,M]=P.useState(null),[D,O]=P.useState(!m);on(()=>{if(!m)return;async function be(){try{const ye=await window.electronAPI?.getLocalComputerId?.();M(ye??null)}catch(ye){et("Failed to fetch local computer ID (v2)",{cause:ye}),M(null)}finally{O(!0)}}be()});',
-    '[B,M]=P.useState(null),[D,O]=P.useState(!m);const factoryPortLocalComputerIdRef=P.useRef(null);on(()=>{if(!m)return;async function be(){try{const ye=await window.electronAPI?.getLocalComputerId?.();M(ye??null);if(ye&&ye!==factoryPortLocalComputerIdRef.current){factoryPortLocalComputerIdRef.current=ye;try{const result=await S();const computers=result?.data?.data?.computers??result?.data?.computers??result?.computers??[];if(!computers.some(computer=>computer.id===ye))await S()}catch(error){et("Failed to refresh the computer list",{cause:error})}}}catch(ye){et("Failed to fetch local computer ID (v2)",{cause:ye}),M(null)}finally{O(!0)}}be()});'],
+    '[B,M]=P.useState(null),[D,O]=P.useState(!m);en(()=>{if(!m)return;async function xe(){try{const ye=await window.electronAPI?.getLocalComputerId?.();M(ye??null)}catch(ye){et("Failed to fetch local computer ID (v2)",{cause:ye}),M(null)}finally{O(!0)}}xe()});',
+    '[B,M]=P.useState(null),[D,O]=P.useState(!m);const factoryPortLocalComputerIdRef=P.useRef(null);en(()=>{if(!m)return;async function xe(){try{const ye=await window.electronAPI?.getLocalComputerId?.();M(ye??null);if(ye&&ye!==factoryPortLocalComputerIdRef.current){factoryPortLocalComputerIdRef.current=ye;try{const result=await S();const computers=result?.data?.data?.computers??result?.data?.computers??result?.computers??[];if(!computers.some(computer=>computer.id===ye))await S()}catch(error){et("Failed to refresh the computer list",{cause:error})}}}catch(ye){et("Failed to fetch local computer ID (v2)",{cause:ye}),M(null)}finally{O(!0)}}xe()});'],
   ['keep a registration action visible after the local computer is deleted',
-    'children:[L&&Y?c.jsx(cMf,{computer:L,droidConnectionManager:g}):null,Y?c.jsx(t8i,{computers:j,description:',
-    'children:[L&&Y?c.jsx(cMf,{computer:L,droidConnectionManager:g}):null,m&&B&&!y&&!b&&Y?c.jsx(factoryPortRegisterThisComputer,{onRegistered:async id=>{M(id);const result=await S();const computers=result?.data?.data?.computers??result?.data?.computers??result?.computers??[];if(!computers.some(computer=>computer.id===id))await S()}}):null,Y?c.jsx(t8i,{computers:j,description:'],
+    'L&&K?d.jsx(yGf,{computer:L,droidConnectionManager:g}):null,',
+    'L&&K?d.jsx(yGf,{computer:L,droidConnectionManager:g}):null,m&&B&&!y&&!b&&K?d.jsx(factoryPortRegisterThisComputer,{onRegistered:async id=>{M(id);const result=await S();const computers=result?.data?.data?.computers??result?.data?.computers??result?.computers??[];if(!computers.some(computer=>computer.id===id))await S()}}):null,'],
 ];
 
 export const computerRegistrationHelperNames = [

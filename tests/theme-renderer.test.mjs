@@ -37,9 +37,9 @@ function evaluateHelpers({ locale = 'en-US' } = {}) {
       removeItem: key => values.delete(key),
     },
     navigator: { language: locale },
-    c: { jsx: (type, props) => ({ type, props }) },
-    Ua: 'Checkbox',
-    $c: 'SettingRow',
+    d: { jsx: (type, props) => ({ type, props }) },
+    Qa: 'Checkbox',
+    Kc: 'SettingRow',
   });
   const result = vm.runInContext(
     `${rendererHelpers}\n({normalize:factoryPortNormalizeTheme,overlay:factoryPortOverlayAppearance,buildRow:factoryPortBuildThemeRow,glassCss:factoryPortGlassCss,sync:factoryPortSyncNativeFollow})`,
@@ -112,15 +112,15 @@ test('contrast runs to 150 for fills while text tokens stop at the upstream ceil
 
   // The slider, the stored-value validation and the displayed number share the
   // bounds object, so raising its max is the one place the ceiling lives.
-  assert.ok(renderer.includes('lrt={min:0,max:100}'), 'upstream still caps contrast at 100');
-  assert.equal(patched.split('lrt={min:0,max:150}').length, 2, 'the ceiling is replaced exactly once');
-  assert.ok(!patched.includes('lrt={min:0,max:100}'), 'no stale ceiling survives the patch');
+  assert.ok(renderer.includes('Yrt={min:0,max:100}'), 'upstream still caps contrast at 100');
+  assert.equal(patched.split('Yrt={min:0,max:150}').length, 2, 'the ceiling is replaced exactly once');
+  assert.ok(!patched.includes('Yrt={min:0,max:100}'), 'no stale ceiling survives the patch');
 
-  const start = patched.indexOf('function Jti(');
-  const end = patched.indexOf('function frt(', start);
+  const start = patched.indexOf('function Lti(');
+  const end = patched.indexOf('function eat(', start);
   assert.ok(start !== -1 && end > start, 'the token curve is present in the patched renderer');
   const amount = vm.runInContext(
-    `function Kde(t,e,n){return Math.min(n,Math.max(e,t))}\n${patched.slice(start, end)}\nJti`,
+    `function Que(t,e,n){return Math.min(n,Math.max(e,t))}\n${patched.slice(start, end)}\nLti`,
     vm.createContext({}),
   );
   const fill = mode => ({ kind: 'fill', [mode]: 2.5 });
@@ -167,45 +167,45 @@ test('follow row is placed inside the theme editor before the preset row with ex
   // jWu (Appearance screen) grows its cache only for the follow state hooks
   // and the three new prop dependencies of the editor call site.
   assert.ok(patched.includes(
-    'function X6f(){const t=H.c(266),{t:e}=fe("settings"),[n,i]=nr(kUe),'
-    + '[factoryPortFollow,setFactoryPortFollow]=nr(factoryPortThemeFollow),'
-    + '[factoryPortState]=nr(factoryPortThemeSnapshot),'
-    + '{theme:o,themePreference:s,setThemePreference:r}=kM(),',
-  ), 'X6f reads the follow atoms and grew its memo cache from 263 to 266');
+    'function lUf(){const t=Q.c(266),{t:e}=pe("settings"),[n,i]=Zo(H$e),'
+    + '[factoryPortFollow,setFactoryPortFollow]=Zo(factoryPortThemeFollow),'
+    + '[factoryPortState]=Zo(factoryPortThemeSnapshot),'
+    + '{theme:s,themePreference:o,setThemePreference:r}=MM(),',
+  ), 'lUf reads the follow atoms and grew its memo cache from 263 to 266');
   assert.ok(patched.includes(
-    't[46]!==a||t[47]!==l||t[48]!==O||t[49]!==Y||t[263]!==factoryPortFollow'
+    't[46]!==a||t[47]!==l||t[48]!==O||t[49]!==K||t[263]!==factoryPortFollow'
     + '||t[264]!==factoryPortState||t[265]!==setFactoryPortFollow'
-    + '?(X=c.jsx(U6f,{mode:a,onChange:Y,onChoose:O,theme:l,factoryPortFollow,'
+    + '?(Z=d.jsx(YFf,{mode:a,onChange:K,onChoose:O,theme:l,factoryPortFollow,'
     + 'factoryPortState,setFactoryPortFollow},a)',
   ), 'the editor call site declares all follow prop dependencies');
-  assert.ok(!patched.includes('function X6f(){const t=H.c(263),'), 'stale X6f cache size removed');
+  assert.ok(!patched.includes('function lUf(){const t=Q.c(263),'), 'stale X6f cache size removed');
 
   // U6f (theme editor) receives the props, grows its cache, memoizes the row
   // and places it as the first child, immediately before the preset row.
   assert.ok(patched.includes(
-    'function U6f(t){const e=H.c(211),{mode:n,onChange:i,onChoose:o,theme:s,'
-    + 'factoryPortFollow,factoryPortState,setFactoryPortFollow}=t,{t:r}=fe("settings"),',
-  ), 'U6f receives the follow props and grew its memo cache from 206 to 211');
+    'function YFf(t){const e=Q.c(211),{mode:n,onChange:i,onChoose:s,theme:o,'
+    + 'factoryPortFollow,factoryPortState,setFactoryPortFollow}=t,{t:r}=pe("settings"),',
+  ), 'YFf receives the follow props and grew its memo cache from 206 to 211');
   assert.ok(patched.includes(
     'const{palette:b}=y;let factoryPortThemeRow;e[206]!==factoryPortFollow'
     + '||e[207]!==factoryPortState||e[208]!==setFactoryPortFollow'
     + '?(factoryPortThemeRow=factoryPortBuildThemeRow(factoryPortFollow,factoryPortState,'
     + 'setFactoryPortFollow),e[206]=factoryPortFollow,e[207]=factoryPortState,'
     + 'e[208]=setFactoryPortFollow,e[209]=factoryPortThemeRow):factoryPortThemeRow=e[209];'
-    + 'let S;if(e[11]!==n||e[12]!==s.preset){',
+    + 'let S;if(e[11]!==n||e[12]!==o.preset){',
   ), 'the row is memoized from its three controlled props before the preset options memo');
   assert.ok(patched.includes(
-    'e[188]!==Ve||e[210]!==factoryPortThemeRow'
-    + '?(Xe=c.jsxs(S1,{children:[factoryPortThemeRow,Z,ne,de,Ae,we,_e,ke,Ce,ze,$e,Ve]})',
+    'e[188]!==We||e[210]!==factoryPortThemeRow'
+    + '?(Je=d.jsxs(u1,{children:[factoryPortThemeRow,X,ne,ve,ce,be,ke,_e,Ee,qe,Fe,We]})',
   ), 'the follow row renders immediately before the preset row inside the editor');
-  assert.ok(!patched.includes('function U6f(t){const e=H.c(206),'), 'stale U6f cache size removed');
+  assert.ok(!patched.includes('function YFf(t){const e=Q.c(206),'), 'stale U6f cache size removed');
 
   assert.equal(patched.split('factoryPortBuildThemeRow(factoryPortFollow').length - 1, 1,
     'the row is built from exactly one call site');
 });
 
 test('renderer snapshot store lets a newer live event win over initial IPC and cleans up', async () => {
-  const storeSetup = rendererChanges[0][2].slice(0, rendererChanges[0][2].lastIndexOf('sdt.onMount='));
+  const storeSetup = rendererChanges[0][2].slice(0, rendererChanges[0][2].lastIndexOf('sft.onMount='));
   const values = new Map([
     ['factory-port-theme-source', 'omarchy'],
     ['factory-port-theme-cache', JSON.stringify({
@@ -235,7 +235,7 @@ test('renderer snapshot store lets a newer live event win over initial IPC and c
     },
     navigator: { language: 'en-US' },
     window: { electronAPI: { theme: api } },
-    Xn: Di, Qpe: Yce, CFd: () => "system",
+    ai: Di, Jhe: Yce, qJd: () => "system",
   });
   vm.runInContext(`${storeSetup}\nglobalThis.__snapshot = factoryPortThemeSnapshot;`, context);
   const snapshot = context.__snapshot;
@@ -309,7 +309,7 @@ function miniAtomStore() {
 }
 
 function evaluateStoreSetup(context = {}) {
-  const storeSetup = rendererChanges[0][2].slice(0, rendererChanges[0][2].lastIndexOf('sdt.onMount='));
+  const storeSetup = rendererChanges[0][2].slice(0, rendererChanges[0][2].lastIndexOf('sft.onMount='));
   const values = new Map();
   const vmContext = vm.createContext({
     localStorage: {
@@ -334,7 +334,7 @@ const glassyPalette = {
 test('glass tint is gated on follow, availability, the glassy windowMode and main acceptance', () => {
   const { Di, Yce, store } = miniAtomStore();
   const { context, values } = evaluateStoreSetup({
-    Xn: Di, Qpe: Yce, CFd: () => "system",
+    ai: Di, Jhe: Yce, qJd: () => "system",
     window: { electronAPI: { theme: { getOmarchy() {} } } },
   });
   const { follow, snapshot, accepted, glassActive } = context.__port;
@@ -510,7 +510,7 @@ test('Glassy Bar chrome is scoped, keeps solid control tokens and supports both 
 test('ThemeSync lifecycle syncs one live native follow per change and never leaks subscriptions', async () => {
   const { Di, Yce, store } = miniAtomStore();
   const { context } = evaluateStoreSetup({
-    Xn: Di, Qpe: Yce, CFd: () => "system",
+    ai: Di, Jhe: Yce, qJd: () => "system",
     window: { electronAPI: { theme: { getOmarchy() {}, setOmarchyFollow: () => {} } } },
   });
   const { follow, accepted } = context.__port;
@@ -541,13 +541,13 @@ test('ThemeSync lifecycle syncs one live native follow per change and never leak
     return new Promise(resolve => { resolvers.push(resolve); });
   };
 
-  const iufChange = rendererChanges.find(change => change[1].startsWith('const r=i.sub(aV,s)'));
+  const iufChange = rendererChanges.find(change => change[1].startsWith('const r=i.sub($V,o)'));
   assert.ok(iufChange, 'the ThemeSync subscription change exists');
-  const effectSource = 'const s=()=>{i_p({appearanceBackground:i.get(YTi),theme:i.get(aV),'
-    + 'themePreference:i.get(factoryPortThemeSource)})};s();' + iufChange[2];
+  const effectSource = 'const o=()=>{dLp({appearanceBackground:i.get(C7i),theme:i.get($V),'
+    + 'themePreference:i.get(factoryPortThemeSource)})};o();' + iufChange[2];
   const makeEffect = vm.runInContext(
-    '(i_p,aV,odt,factoryPortThemeSource,YTi,factoryPortThemeFollow,factoryPortSyncNativeFollow)'
-    + '=>(i,Xt)=>{' + effectSource + '}', context);
+    '(dLp,$V,ift,factoryPortThemeSource,C7i,factoryPortThemeFollow,factoryPortSyncNativeFollow)'
+    + '=>(i,ffe)=>{' + effectSource + '}', context);
   const $H = Symbol('$H'), source = Symbol('source'), background = Symbol('background'),
     settings = Symbol('settings'), override = Symbol('override');
   const cleanup = makeEffect(

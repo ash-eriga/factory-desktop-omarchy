@@ -21,11 +21,11 @@ test('navigation transparency is restricted to structural painters inside the si
 test('actual appearance atom appends navigation CSS only inside the existing Glassy gate', () => {
   const change = rendererChanges.find(([name]) => name === 'derive palette tokens without changing stored Factory settings');
   const glass = Symbol('glass'), snapshot = Symbol('snapshot');
-  const { KTi, RUe } = vm.runInNewContext(change[2].replace(/,$/, ';') + '({KTi,RUe})', {
-    kUe: Symbol('kUe'), aV: Symbol('aV'),
-    Xn: value => typeof value === 'function' ? value : { initial: value },
-    Gs: { Dark: 'dark', Light: 'light' }, KR: {},
-    pSe: () => ({}), _sl: () => 'base;',
+  const { S7i, Q$e } = vm.runInNewContext(change[2].replace(/,$/, ';') + '({S7i,Q$e})', {
+    H$e: Symbol('H$e'), $V: Symbol('$V'),
+    ai: value => typeof value === 'function' ? value : { initial: value },
+    Wo: { Dark: 'dark', Light: 'light' }, d8: {},
+    uCe: () => ({}), QWa: () => 'base;',
     factoryPortOverlayAppearance: (base) => base,
     factoryPortThemeActive: Symbol('active'),
     factoryPortThemeEmpty: {},
@@ -35,10 +35,10 @@ test('actual appearance atom appends navigation CSS only inside the existing Gla
     factoryPortComposerContrast: () => 100,
     factoryPortEffectiveAppearance: Symbol('effective'),
   });
-  const get = (enabled, active) => atom => atom === RUe ? enabled : atom === glass ? active : {};
-  assert.equal(KTi(get(false, true)), '');
-  assert.equal(KTi(get(true, false)), 'base;');
-  assert.equal(KTi(get(true, true)), 'base;glass;' + glassyNavigationCss);
+  const get = (enabled, active) => atom => atom === Q$e ? enabled : atom === glass ? active : {};
+  assert.equal(S7i(get(false, true)), '');
+  assert.equal(S7i(get(true, false)), 'base;');
+  assert.equal(S7i(get(true, true)), 'base;glass;' + glassyNavigationCss);
 });
 
 test('pinned settings component is marked without altering its routing, search or control logic', {

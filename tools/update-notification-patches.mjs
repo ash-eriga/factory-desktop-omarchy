@@ -2,11 +2,11 @@
 // Main-process only: no new renderer IPC, downloads or installation rights.
 export const updateNotificationMainChanges = [
   ['declare port update notifier',
-    'function Au(){var d;',
-    'var factoryPortUpdates;function Au(){var d;'],
+    'function Iu(){var d;',
+    'var factoryPortUpdates;function Iu(){var d;'],
   ['initialize port update notifier before building the application menu',
-    'r.startupTracker.beginPhase("application_menu_create"),Au(),r.onDesktopUpdatePolicyChange(Au)',
-    'r.startupTracker.beginPhase("application_menu_create"),process.platform==="linux"&&(factoryPortUpdates=require(J.resolve(process.resourcesPath,"..","port","update-notifier.cjs")).createUpdateNotifier({electron:A,version:require(J.resolve(process.resourcesPath,"..","port","release.json")).version,allowed:()=>r.getHostedServicesEnabled()&&r.getRuntimeAuthConfig().airgapEnabled!==!0&&!r.areDesktopUpdatesDisabledByCachedOrgSettings(),canAutoCheck:vc,rebuildMenu:Au})),Au(),r.onDesktopUpdatePolicyChange(Au)'],
+    'r.startupTracker.beginPhase("application_menu_create"),Iu(),r.onDesktopUpdatePolicyChange(Iu)',
+    'r.startupTracker.beginPhase("application_menu_create"),process.platform==="linux"&&(factoryPortUpdates=require(J.resolve(process.resourcesPath,"..","port","update-notifier.cjs")).createUpdateNotifier({electron:A,version:require(J.resolve(process.resourcesPath,"..","port","release.json")).version,allowed:()=>r.getHostedServicesEnabled()&&r.getRuntimeAuthConfig().airgapEnabled!==!0&&!r.areDesktopUpdatesDisabledByCachedOrgSettings(),canAutoCheck:vc,rebuildMenu:Iu})),Iu(),r.onDesktopUpdatePolicyChange(Iu)'],
   ['offer port release notifications instead of the vendor updater',
     's=process.platform==="linux"||!n||r.areDesktopUpdatesDisabledByCachedOrgSettings()?[]:',
     's=process.platform==="linux"?(factoryPortUpdates?.menuItems()??[]):!n||r.areDesktopUpdatesDisabledByCachedOrgSettings()?[]:'],

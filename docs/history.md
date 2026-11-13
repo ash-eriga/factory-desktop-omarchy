@@ -1,5 +1,63 @@
 # History
 
+## Factory Desktop 1.10.0
+
+- The pinned upstream moves from 1.9.0 to 1.10.0 (`@factory/cli-linux-x64`
+  1.10.0). The installer digest and the bundle chunk names in `versions.json`
+  are those of the inspected 1.10.0 payload
+  (`initLifecycle-BJCVsZI4.js`, `index-DiW9TSWF.js`, `index-DxZgV3k4.js`,
+  `index-Hq_HVLMd.css`); the upstream Electron pin stays 42.11.17 and the
+  official rotor geometry is unchanged, so the brand pins carry over.
+- Every patch anchor is re-derived against the 1.10.0 bundle across main
+  process, preload, renderer, HTML and CSS. The minifier renamed nearly every
+  local: the callback opt-in is `S5e`, the minimum-version prompt `wee`, the
+  manual updater `o0`, the update check `hee`, the application menu builder
+  `F5e` with its locale schema `L5e`, the update notifier `Iu`, the computer
+  registration `tne`/`sne`, and the vendor background pair `a5e()`/`c5e()`.
+  The renderer also switched its JSX factory from `c` to `d`, its hook cache
+  from `H.c` to `Q.c`, the atom creator from `Xn` to `ai`, the persisted-atom
+  creator from `Qpe` to `Jhe`, the settings-store hook from `nr` to `Zo` and
+  the i18n hook from `fe` to `pe`; the preload's Electron binding moved from
+  `F` to `b`.
+- The theme main bridge follows the renamed background handler: the vendor
+  `window:setBackgroundColor` IPC keeps `c5e(k, win?)` first, the Linux hook
+  runs after it, and an opaque provider state restores the `a5e()` baseline.
+  The registered window set (`io`), live window reader (`Bn()`) and
+  webContents liveness check (`Zo()`) keep their names.
+- The renderer theme layer follows the rewritten appearance system: the
+  system-theme atom is `sft`, the persisted preference `ift`, the resolved
+  theme `$V`, the theme enum `hC`, the appearance settings store `H$e` with
+  defaults `d8`, the follow opt-in `Q$e`, the effective palette `Obf` over
+  `uCe`, the derived CSS `S7i` over `QWa`, the temporary source background
+  `C7i` over `CVt`, the bounds object `Yrt` and the contrast curve `Lti`.
+  The Appearance screen is `lUf` (memo cache 263→266) and the theme editor
+  `YFf` (206→211); the follow row stays memoized in slot 210 and is placed
+  first inside the editor's `u1` group. The sidebar painter is `vKd`, the
+  title-bar painter `Tt`, and the composer surfaces come from `rjd` and
+  `Eyl`. The sidebar fade marks the dedicated `AWd` scroll root over `h1t`,
+  follows the `Cti` threshold and the observer's `S` horizontal flag. The
+  settings navigation painter is `CWc`. The composer model chip still
+  renders through a Typography call (`Dt`, body-2) and the font-smoothing
+  row moves to `Kc`/`lt`/`yu`.
+- The remote-control layer follows the renamed machine id (`us`), manager
+  (`ae`), relay manager (`ue`), connect helper (`we`), cleanup (`ge`),
+  auto-start (`ce`), daemon-available subscription (`Ae`) and preference
+  hook (`aRi`); the manual hook is `RRn`, the start budget `knf`, event enums
+  are `qi`/`Fp`, and the relay error classes are `kee`/`xn`/`Cx`.
+- The desktop computer registration keeps its own driver and details
+  `gp()`/`EC()`/`Mc()` for the local configuration, `l9` for the upstream
+  auth context, `j6`/`$6` for the save/remove helpers, and the `h_o` settings
+  page with its `en` mount effect and `S()` list refresh. The billing hook is
+  `yUe` over `Mu`/`Xn`/`xs`.
+- Rename the two upstream payload suites to 1.10.0, refresh the source
+  inventory and archive digest, and document the release in the README,
+  architecture and history.
+
+A short, factual log of what changed in this repository. Internal
+validation reports, machine-specific proofs and personal notes stay out
+of the public tree; the methodology behind each change is described in
+[validation](validation.md).
+
 ## Factory Desktop 1.9.0
 
 - The pinned upstream moves from 1.7.1 to 1.9.0 (`@factory/cli-linux-x64`

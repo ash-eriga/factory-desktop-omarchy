@@ -7,7 +7,7 @@ import path from 'node:path';
 import { saveDisposableScreenshot } from './application-menu-smoke.mjs';
 
 export function navigationFixtureSource(renderer) {
-  const start = renderer.indexOf('function B3s('), end = renderer.indexOf('function qPf(', start);
+  const start = renderer.indexOf('function e5o('), end = renderer.indexOf('function nYf(', start);
   assert.ok(start > 0 && end > start, 'pinned settings layout is available');
   const settings = renderer.slice(start, end);
   return `
@@ -39,7 +39,7 @@ function mountNavigation(){
   const[path,navigateTo]=P.useState(Kt.settings.general);
   const navigate=P.useCallback(({to})=>navigateTo(to),[]);
   let content;
-  if(variant==="settings")content=c.jsx(FactorySettingsLayout,{autoFocusSearch:false,sessionsReturnPath:"/__navigation-smoke/return"});
+  if(variant==="settings")content=d.jsx(FactorySettingsLayout,{autoFocusSearch:false,sessionsReturnPath:"/__navigation-smoke/return"});
   else{
    const nav=c.jsx(XUl,{items:factoryNavigationItems,currentPath:path,linkComponent:FactoryNavigationLink});
    if(variant==="softwareFactory")content=c.jsx(it,{...pv(),bg:I.bg.surface,"data-software-factory-nav-v2":true,direction:"column",height:"100%",style:{padding:16,boxSizing:"border-box"},children:nav});

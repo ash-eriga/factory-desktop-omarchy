@@ -60,10 +60,10 @@ test('unrelated scroll areas receive no mask styles; CSS masks content and suppr
 
 test('actual upstream observer updates mask depths on scroll/resize/mutation and cleans up', vendorOptions, () => {
   const source = patch(readFileSync(upstreamFile, 'utf8'), sidebarFadeChanges);
-  const start = source.indexOf('const S=o==="horizontal",C=()=>');
-  const end = source.indexOf('T=new MutationObserver(()=>{_(),C()});', start);
+  const start = source.indexOf('A=()=>{const b=c.current;if(!b)return;');
+  const end = source.indexOf('()=>{b.removeEventListener("scroll",C),T.disconnect(),E?.disconnect()}}', start);
   assert.ok(start > 0 && end > start, 'the edge observer moved');
-  const body = source.slice(start, end + 'T=new MutationObserver(()=>{_(),C()});'.length);
+  const body = source.slice(start, end + '()=>{b.removeEventListener("scroll",C),T.disconnect(),E?.disconnect()}}'.length);
   const element = viewport(), listeners = new Map(), callbacks = {};
   let disconnected = 0;
   element.firstElementChild = { children: [] };
@@ -83,11 +83,10 @@ test('actual upstream observer updates mask depths on scroll/resize/mutation and
   const sandbox = { element, factoryPortUpdateSidebarMask, ResizeObserver, MutationObserver,
     globalThis: { ResizeObserver } };
   vm.createContext(sandbox);
-  vm.runInContext(`const b=element,o="vertical",IJn=1;let startState;
+  vm.runInContext(`const c={current:element},s="vertical",Cti=1;let startState;
     const m=value=>{startState=value};
     ${body}
-    C();_();x&&T.observe(x,{childList:!0});b.addEventListener("scroll",C,{passive:!0});
-    globalThis.probe={C,cleanup:()=>{b.removeEventListener("scroll",C),T.disconnect(),w?.disconnect()}};`,
+    globalThis.probe={cleanup:A()};`,
     sandbox);
   const probe = sandbox.globalThis.probe;
   assert.deepEqual(depths(element), ['0px', '40px']);
@@ -109,9 +108,9 @@ test('actual upstream observer updates mask depths on scroll/resize/mutation and
 test('only two exact source anchors change; shared colors, sizes and other call sites stay original', vendorOptions, () => {
   const source = readFileSync(upstreamFile, 'utf8');
   let updated = patch(source, sidebarFadeChanges);
-  assert.ok(updated.includes('GLa=[{offset:0,opacity:.55}'));
-  assert.ok(updated.includes('colorStops:JGt,orientation:"vertical",scrollbarInset:"0px",size:DBe,surface:I.bg.page,testIdPrefix:"plan-list"'));
-  assert.ok(updated.includes('colorStops:JGt,orientation:"vertical",scrollbarInset:NNo,size:DBe,surface:I.bg.surface,testIdPrefix:"session-list"'));
+  assert.ok(updated.includes('kWt=[{offset:0,opacity:1},{offset:1,opacity:0}]'));
+  assert.ok(updated.includes('colorStops:kWt,orientation:"vertical",scrollbarInset:"0px",size:ZMe,surface:I.bg.page,testIdPrefix:"plan-list"'));
+  assert.ok(updated.includes('colorStops:kWt,orientation:"vertical",scrollbarInset:pQs,size:ZMe,surface:I.bg.surface,testIdPrefix:"session-list"'));
   for (const [, before, after] of [...sidebarFadeChanges].reverse()) updated = updated.replace(after, before);
   assert.equal(updated, source);
 });
@@ -156,15 +155,15 @@ function traceSessionList(source) {
   assert.ok(wrapper, 'a component renders the session-list overlay');
   const body = functionBody(source, source.indexOf(`function ${wrapper}(`));
   assert.ok(body.includes('testIdPrefix:"session-list"'), 'the traced body owns the call site');
-  const roots = [...body.matchAll(/c\.jsxs\(([A-Za-z0-9_$]+),\{/g)].map(match => match[1]);
+  const roots = [...body.matchAll(/[cd]\.jsxs\(([A-Za-z0-9_$]+),\{/g)].map(match => match[1]);
   assert.equal(roots.length, 1, 'the wrapper renders exactly one styled root');
-  const rendered = [...body.matchAll(/c\.jsx\(([A-Za-z0-9_$]+),\{([^{}]*)\}/g)]
+  const rendered = [...body.matchAll(/[cd]\.jsx\(([A-Za-z0-9_$]+),\{([^{}]*)\}/g)]
     .map(match => ({ alias: match[1], props: match[2] }));
   const viewport = rendered.find(entry => entry.props.includes('ref:'));
   const overlay = rendered.find(entry => entry.props.includes('testIdPrefix:"session-list"'));
   assert.ok(viewport, 'the wrapper renders the Radix viewport');
   assert.ok(overlay, 'the wrapper renders the session-list overlay');
-  const aliases = [...body.matchAll(/c\.jsx(?:s)?\(([A-Za-z0-9_$]+),/g)].map(match => match[1]);
+  const aliases = [...body.matchAll(/[cd]\.jsx(?:s)?\(([A-Za-z0-9_$]+),/g)].map(match => match[1]);
   return {
     wrapper, body, root: roots[0], viewport: viewport.alias, overlay: overlay.alias,
     aliases: [...new Set(aliases)],
@@ -175,11 +174,11 @@ function traceSessionList(source) {
 // and the traced viewport come from the shipped bundle and not from a mock.
 function renderSessionList(trace) {
   const context = {
-    H: { c: count => Array(count).fill(Symbol.for('react.memo_cache_sentinel')) },
+    Q: { c: count => Array(count).fill(Symbol.for('react.memo_cache_sentinel')) },
     P: { useState: initial => [initial, () => {}], Fragment: 'fragment' },
-    c: { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }), Fragment: 'fragment' },
-    JGt: [{ offset: 0, opacity: .55 }, { offset: .2, opacity: .34 }, { offset: .4, opacity: .18 }, { offset: .55, opacity: .09 }, { offset: .75, opacity: .03 }, { offset: 1, opacity: 0 }],
-    NNo: '10px', DBe: '28px',
+    d: { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }), Fragment: 'fragment' },
+    kWt: [{ offset: 0, opacity: 1 }, { offset: 1, opacity: 0 }],
+    pQs: '10px', ZMe: '28px',
     I: { bg: { surface: '#000000' } },
   };
   for (const alias of trace.aliases) context[alias] = { [alias]: function () {} }[alias];
@@ -234,7 +233,7 @@ function assertSessionListRootMarked(patched, trace) {
 }
 
 function assertSmokeMountsWrapper(fixture, trace) {
-  assert.ok(fixture.includes(`c.jsx(${trace.wrapper},{`), `the smoke must mount the session-list wrapper ${trace.wrapper}`);
+  assert.ok(fixture.includes(`d.jsx(${trace.wrapper},{`), `the smoke must mount the session-list wrapper ${trace.wrapper}`);
   assert.ok(fixture.includes('viewportRef:'), 'the smoke must pass the viewport ref to the wrapper');
   assert.ok(fixture.includes('children:'), 'the smoke must pass the session rows to the wrapper');
   assert.ok(!fixture.includes(`c.jsx(${trace.overlay},{`), `the smoke must not mount the overlay ${trace.overlay} directly`);
@@ -312,26 +311,26 @@ test('negative controls: a shared scroll root and an overlay-only fixture are re
   // The pre-fix fixture mounted the overlay component. That component reads
   // an orientation it never receives and renders no viewport at all.
   const fixture = sidebarFadeFixtureSource();
-  const wrongFixture = fixture.replace(`c.jsx(${trace.wrapper},{`, `c.jsx(${trace.overlay},{`);
-  assert.ok(wrongFixture.includes(`c.jsx(${trace.overlay},{`), 'the control fixture mounts the overlay component');
-  assert.ok(!wrongFixture.includes(`c.jsx(${trace.wrapper},{`), 'the control fixture mounts no session-list wrapper');
+  const wrongFixture = fixture.replace(`d.jsx(${trace.wrapper},{`, `d.jsx(${trace.overlay},{`);
+  assert.ok(wrongFixture.includes(`d.jsx(${trace.overlay},{`), 'the control fixture mounts the overlay component');
+  assert.ok(!wrongFixture.includes(`d.jsx(${trace.wrapper},{`), 'the control fixture mounts no session-list wrapper');
   assert.throws(() => assertSmokeMountsWrapper(wrongFixture, trace), /wrapper/);
 
   const overlayBody = functionBody(source, source.indexOf(`function ${trace.overlay}(`));
   const overlayContext = {
-    H: { c: count => Array(count).fill(Symbol.for('react.memo_cache_sentinel')) },
+    Q: { c: count => Array(count).fill(Symbol.for('react.memo_cache_sentinel')) },
     P: { useState: initial => [initial, () => {}], Fragment: 'fragment' },
-    c: { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }), Fragment: 'fragment' },
-    qLa: ['start', 'end'], GLa: [],
-    VLa: { vertical: { start: 'top', end: 'bottom' }, horizontal: { start: 'left', end: 'right' } },
-    on: () => {}, IJn: 1, KLa: 'fade', YLa: 'fade-color',
+    d: { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }), Fragment: 'fragment' },
+    hVa: ['start', 'end'], gVa: [], vVa: 'fade', yVa: 'fade-color',
+    mVa: { vertical: { start: 'top', end: 'bottom' }, horizontal: { start: 'left', end: 'right' } },
+    en: () => {}, Cti: 1,
   };
   assert.throws(
-    () => vm.runInNewContext(`${overlayBody};${trace.overlay}({viewportRef:{current:null},children:"rows"})`, overlayContext),
+    () => vm.runInNewContext(`${overlayBody};${trace.overlay}({viewportRef:{current:null},children:"rows",edges:["start","end"]})`, overlayContext),
     error => error.name === 'TypeError' && error.message.includes('start'),
   );
   const withOrientation = vm.runInNewContext(
-    `${overlayBody};${trace.overlay}({viewportRef:{current:null},children:"rows",orientation:"vertical"})`,
+    `${overlayBody};${trace.overlay}({viewportRef:{current:null},children:"rows",edges:["start","end"],orientation:"vertical"})`,
     overlayContext,
   );
   assert.ok(!JSON.stringify(withOrientation).includes('rows'), 'the overlay component discards the session rows');

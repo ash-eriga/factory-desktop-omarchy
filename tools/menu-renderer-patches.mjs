@@ -4,14 +4,14 @@
 
 export const menuRendererChanges = [
   ['hide native macOS font smoothing control off macOS',
-    'rt=c.jsx($c,{control:vt,description:Rt,searchId:"appearance-font-smoothing",title:Ye})',
-    'rt=Iu?c.jsx($c,{control:vt,description:Rt,searchId:"appearance-font-smoothing",title:Ye}):null'],
+    'lt=d.jsx(Kc,{control:yt,description:wt,searchId:"appearance-font-smoothing",title:Ye})',
+    'lt=yu?d.jsx(Kc,{control:yt,description:wt,searchId:"appearance-font-smoothing",title:Ye}):null'],
   ['use a generic non-Mac file manager label in the editor list',
-    'label:Iu?"Finder":"File Explorer"',
-    'label:Iu?"Finder":"File manager"'],
+    'label:yu?"Finder":"File Explorer"',
+    'label:yu?"Finder":"File manager"'],
   ['use a generic non-Mac file manager label in file actions',
-    'children:Iu?"Finder":"File Explorer"',
-    'children:Iu?"Finder":"File manager"'],
+    'children:yu?"Finder":"File Explorer"',
+    'children:yu?"Finder":"File manager"'],
 ];
 
 export function diagnoseMenuRenderer(source) {
