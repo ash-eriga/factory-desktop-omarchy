@@ -32,7 +32,7 @@ options=('!strip' '!debug')
 # workflows ship the same bytes. A clone can generate the archive locally with
 # `npm run package:sources` before makepkg runs.
 source=("$url/releases/download/v$pkgver-$pkgrel/$pkgname-port-$pkgver-$pkgrel.tar.gz")
-sha256sums=('3a0091f9b2e451d644bce27a40883da0b4652b3b4993faecd419c3bd5e627376')
+sha256sums=('9671873814934f44f6744e9b47dde79250b7a5f9dea372539a30fdef69017475')
 
 # The root directory of the archive. It is derived from the source name,
 # so the recipe and the archive cannot disagree about it.

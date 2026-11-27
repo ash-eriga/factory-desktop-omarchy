@@ -1,5 +1,8 @@
 # Contributing
 
+> [!WARNING]
+> **Deprecated:** This unofficial port is no longer maintained because Factory now ships an official Linux version of Factory Desktop ([docs.factory.com/factory-app/linux](https://docs.factory.com/factory-app/linux)). New issues and pull requests are no longer accepted.
+
 Thanks for looking at this port. It is an unofficial, personal project:
 Factory Desktop, Droid and the Factory mark belong to **The San Francisco
 AI Factory, Inc.**, and no contribution here grants access to their

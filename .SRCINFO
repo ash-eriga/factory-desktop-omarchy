@@ -41,6 +41,6 @@ pkgbase = factory-droid-desktop
 	options = !strip
 	options = !debug
 	source = https://github.com/ash-eriga/factory-desktop-omarchy/releases/download/v1.10.0-1/factory-droid-desktop-port-1.10.0-1.tar.gz
-	sha256sums = 3a0091f9b2e451d644bce27a40883da0b4652b3b4993faecd419c3bd5e627376
+	sha256sums = 9671873814934f44f6744e9b47dde79250b7a5f9dea372539a30fdef69017475
 
 pkgname = factory-droid-desktop

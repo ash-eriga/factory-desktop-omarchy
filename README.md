@@ -1,5 +1,38 @@
 # Factory Desktop Omarchy
 
+> [!WARNING]
+> **Deprecated:** Factory now ships an official Linux version of Factory Desktop. This unofficial port is archived and no longer maintained. Please switch to the official Linux app: **[docs.factory.com/factory-app/linux](https://docs.factory.com/factory-app/linux)**.
+
+## Switch to the official Linux app
+
+### Install official Factory Desktop
+
+Factory provides an official Linux installer (x64 and ARM64) that verifies signed checksums, installs into `~/.local/share/factory-desktop`, adds a launcher to your application menu, and updates itself in-app:
+
+```bash
+curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh
+```
+
+For `.deb` packages (Debian/Ubuntu) and system requirements (such as a Secret Service provider on minimal window managers), see the [official Linux documentation](https://docs.factory.com/factory-app/linux) and [Factory App overview](https://docs.factory.com/factory-app/overview).
+
+### Remove this unofficial port
+
+If you previously installed `factory-droid-desktop`:
+
+```bash
+# 1. Quit Factory Droid Desktop, then roll back the port's browser callback registration (if enabled)
+factory-callback rollback
+
+# 2. Remove the unofficial package
+sudo pacman -R factory-droid-desktop
+```
+
+This port kept its own separate profile at `${XDG_DATA_HOME:-$HOME/.local/share}/factory-droid-desktop`. Once you have signed in and confirmed everything works in the official app, you can remove that directory (or back it up first if you want to keep local state).
+
+---
+
+*The documentation below is preserved for historical reference only.*
+
 Unofficial, experimental Factory Desktop port for Arch Linux and Omarchy on x86_64.
 
 [![Factory Desktop Omarchy following Omarchy themes, animated demo](media/demo-fast.webp)](media/demo-fast.mp4)
